@@ -1,0 +1,3231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <!-- title -->
+<!-- keywords -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="author" content="V1ZkRA">
+    <meta name="renderer" content="webkit">
+    <meta name="copyright" content="V1ZkRA">
+        <meta name="keywords" content="hexo,hexo-theme,hexo-blog">
+    <meta name="description" content="">
+    <meta name="description" content="作者：AI安全迪哥原文：https:&#x2F;&#x2F;mp.weixin.qq.com&#x2F;s&#x2F;93TVi9y-zS6t6gskMBiUSw  三类分层：  **分水平，不同个人能力看不同的材料：**L0入门 → L1基础 → L2实战 → L3进阶 → L4前沿  分场景，不同场景看不同资料：7大场景独立成章，做AI合规治理看什么、AI编程看什么、AI红队看什么、智能体安全看什么、AI安全运营看什么等，不同场景">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI安全知识体系">
+<meta property="og:url" content="https://yinwc.github.io/2025/10/26/AI%E5%AE%89%E5%85%A8%E7%9F%A5%E8%AF%86%E4%BD%93%E7%B3%BB/index.html">
+<meta property="og:site_name" content="Ywc&#39;s blog">
+<meta property="og:description" content="作者：AI安全迪哥原文：https:&#x2F;&#x2F;mp.weixin.qq.com&#x2F;s&#x2F;93TVi9y-zS6t6gskMBiUSw  三类分层：  **分水平，不同个人能力看不同的材料：**L0入门 → L1基础 → L2实战 → L3进阶 → L4前沿  分场景，不同场景看不同资料：7大场景独立成章，做AI合规治理看什么、AI编程看什么、AI红队看什么、智能体安全看什么、AI安全运营看什么等，不同场景">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://mmbiz.qpic.cn/mmbiz_png/E3UNgemkczNP9XZt5LOQH0SIltPWhuXLAFKO23Mib4j62K7KQ1fiaEBYHOQVamSoXanKQoeQsQn0iaoHnYv6NFo3gLg0KPzIGsdgFdMaff0ibzU/640?wx_fmt=png&from=appmsg">
+<meta property="article:published_time" content="2025-10-26T11:53:23.000Z">
+<meta property="article:modified_time" content="2026-12-26T12:04:50.256Z">
+<meta property="article:author" content="V1ZkRA">
+<meta property="article:tag" content="AI安全">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://mmbiz.qpic.cn/mmbiz_png/E3UNgemkczNP9XZt5LOQH0SIltPWhuXLAFKO23Mib4j62K7KQ1fiaEBYHOQVamSoXanKQoeQsQn0iaoHnYv6NFo3gLg0KPzIGsdgFdMaff0ibzU/640?wx_fmt=png&from=appmsg">
+    <meta http-equiv="Cache-control" content="no-cache">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <link rel="icon" href="/assets/ywc.ico">
+    <title>AI安全知识体系 · Ywc&#39;s blog</title>
+    <!-- /*! loadCSS. [c]2017 Filament Group, Inc. MIT License */
+/* This file is meant as a standalone workflow for
+- testing support for link[rel=preload]
+- enabling async CSS loading in browsers that do not support rel=preload
+- applying rel preload css once loaded, whether supported or not.
+*/ -->
+<script>
+    (function (w) {
+        'use strict'
+        // rel=preload support test
+        if (!w.loadCSS) {
+            w.loadCSS = function () {}
+        }
+        // define on the loadCSS obj
+        var rp = (loadCSS.relpreload = {})
+        // rel=preload feature support test
+        // runs once and returns a function for compat purposes
+        rp.support = (function () {
+            var ret
+            try {
+                ret = w.document.createElement('link').relList.supports('preload')
+            } catch (e) {
+                ret = false
+            }
+            return function () {
+                return ret
+            }
+        })()
+
+        // if preload isn't supported, get an asynchronous load by using a non-matching media attribute
+        // then change that media back to its intended value on load
+        rp.bindMediaToggle = function (link) {
+            // remember existing media attr for ultimate state, or default to 'all'
+            var finalMedia = link.media || 'all'
+
+            function enableStylesheet() {
+                link.media = finalMedia
+            }
+
+            // bind load handlers to enable media
+            if (link.addEventListener) {
+                link.addEventListener('load', enableStylesheet)
+            } else if (link.attachEvent) {
+                link.attachEvent('onload', enableStylesheet)
+            }
+
+            // Set rel and non-applicable media type to start an async request
+            // note: timeout allows this to happen async to let rendering continue in IE
+            setTimeout(function () {
+                link.rel = 'stylesheet'
+                link.media = 'only x'
+            })
+            // also enable media after 3 seconds,
+            // which will catch very old browsers (android 2.x, old firefox) that don't support onload on link
+            setTimeout(enableStylesheet, 3000)
+        }
+
+        // loop through link elements in DOM
+        rp.poly = function () {
+            // double check this to prevent external calls from running
+            if (rp.support()) {
+                return
+            }
+            var links = w.document.getElementsByTagName('link')
+            for (var i = 0; i < links.length; i++) {
+                var link = links[i]
+                // qualify links to those with rel=preload and as=style attrs
+                if (
+                    link.rel === 'preload' &&
+                    link.getAttribute('as') === 'style' &&
+                    !link.getAttribute('data-loadcss')
+                ) {
+                    // prevent rerunning on link
+                    link.setAttribute('data-loadcss', true)
+                    // bind listeners to toggle media back
+                    rp.bindMediaToggle(link)
+                }
+            }
+        }
+
+        // if unsupported, run the polyfill
+        if (!rp.support()) {
+            // run once at least
+            rp.poly()
+
+            // rerun poly on an interval until onload
+            var run = w.setInterval(rp.poly, 500)
+            if (w.addEventListener) {
+                w.addEventListener('load', function () {
+                    rp.poly()
+                    w.clearInterval(run)
+                })
+            } else if (w.attachEvent) {
+                w.attachEvent('onload', function () {
+                    rp.poly()
+                    w.clearInterval(run)
+                })
+            }
+        }
+
+        // commonjs
+        if (typeof exports !== 'undefined') {
+            exports.loadCSS = loadCSS
+        } else {
+            w.loadCSS = loadCSS
+        }
+    })(typeof global !== 'undefined' ? global : this)
+</script>
+
+    <style type="text/css">
+    @font-face {
+        font-family: 'Oswald-Regular';
+        src: url("/font/Oswald-Regular.ttf");
+    }
+
+    body {
+        margin: 0;
+    }
+
+    header,
+    footer,
+    .footer-fixed-btn,
+    .sidebar,
+    .container,
+    .site-intro-meta,
+    .toc-wrapper {
+        display: none;
+    }
+
+    .site-intro {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        /* height: 50vh; */
+        overflow: hidden;
+    }
+
+    .site-intro-placeholder {
+        position: absolute;
+        z-index: -2;
+        top: 0;
+        left: 0;
+        width: calc(100% + 300px);
+        height: 100%;
+        background: repeating-linear-gradient(
+            -45deg,
+            #444 0,
+            #444 80px,
+            #333 80px,
+            #333 160px
+        );
+        background-position: center center;
+        transform: translate3d(-226px, 0, 0);
+        animation: gradient-move 2.5s ease-out 0s infinite;
+    }
+
+    @keyframes gradient-move {
+        0% {
+            transform: translate3d(-226px, 0, 0);
+        }
+        100% {
+            transform: translate3d(0, 0, 0);
+        }
+    }
+</style>
+
+    <link id="stylesheet-fancybox" rel="preload" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link id="stylesheet-base" rel="preload" href="/css/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link id="stylesheet-mobile" rel="preload" href="/css/mobile.css" as="style" onload="this.onload=null;this.rel='stylesheet';this.media='screen and (max-width: 960px)'">
+    <link id="stylesheet-theme-dark" rel="preload" href="/css/dark.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" as="script">
+    <link rel="preload" href="/scripts/main.js" as="script">
+    <link rel="preload" href="/font/Oswald-Regular.ttf" as="font" crossorigin>
+    <link rel="preload" href="https://at.alicdn.com/t/font_327081_1dta1rlogw17zaor.woff" as="font" crossorigin>
+    <!-- algolia -->
+    <!-- 百度统计  -->
+    <!-- 谷歌统计  -->
+    <!-- Google tag (gtag.js) -->
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/atom.xml" title="Ywc's blog" type="application/atom+xml">
+</head>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+    <script type="text/javascript">
+        if (typeof window.$ == undefined) {
+            console.warn('jquery load from jsdelivr failed, will load local script')
+            document.write('<script src="/lib/jquery.min.js" />')
+        }
+    </script>
+        <body class="post-body">
+        <!-- header -->
+        <header class="header header-mobile">
+    <!-- top read progress line -->
+    <div class="header-element">
+        <div class="read-progress"></div>
+    </div>
+    <!-- sidebar menu button -->
+    <div class="header-element">
+        <div class="header-sidebar-menu">
+            <div style="padding-left: 1px;">&#xe775;</div>
+        </div>
+    </div>
+    <!-- header actions -->
+    <div class="header-actions">
+        <!-- theme mode switch button -->
+        <span class="header-theme-btn header-element">
+            <i class="fas fa-adjust"></i>
+        </span>
+        <!-- back to home page text -->
+        <span class="home-link header-element">
+            <a href="/">Ywc's blog</a>
+        </span>
+    </div>
+    <!-- toggle banner -->
+    <div class="banner">
+        <div class="blog-title header-element">
+            <a href="/">Ywc&#39;s blog</a>
+        </div>
+        <div class="post-title header-element">
+            <a href="#" class="post-name">AI安全知识体系</a>
+        </div>
+    </div>
+</header>
+
+        <!-- fixed footer -->
+        <footer class="footer-fixed">
+    <!-- donate button -->
+
+    <!-- back to top button -->
+    <div class="footer-fixed-btn footer-fixed-btn--hidden back-top">
+        <div>&#xe639;</div>
+    </div>
+</footer>
+
+        <!-- wrapper -->
+        <div class="wrapper">
+            <div class="site-intro" style="    height:50vh;
+">
+    <!-- 主页  -->
+    <!-- 404页  -->
+    <div class="site-intro-placeholder"></div>
+    <div class="site-intro-img" style="background-image: url(/intro/post-bg.jpg)"></div>
+    <div class="site-intro-meta">
+        <!-- 标题  -->
+        <h1 class="intro-title">
+            <!-- 主页  -->
+                AI安全知识体系
+            <!-- 404 -->
+        </h1>
+        <!-- 副标题 -->
+        <p class="intro-subtitle">
+            <!-- 主页副标题  -->
+            <!-- 404 -->
+        </p>
+        <!-- 文章页 meta -->
+            <div class="post-intros">
+                <!-- 文章页标签  -->
+                    <div class="post-intro-tags" >
+        <a class="post-tag" href="javascript:void(0);" data-tags="AI安全">AI安全</a>
+</div>
+
+                <!-- 文章字数统计 -->
+                    <div class="post-intro-read">
+                        <span>字数统计: <span class="post-count word-count">10.7k</span>阅读时长: <span class="post-count reading-time">43 min</span></span>
+                    </div>
+                <div class="post-intro-meta">
+                    <!-- 撰写日期 -->
+                    <span class="iconfont-archer post-intro-calander">&#xe676;</span>
+                    <span class="post-intro-time">2025/10/26</span>
+                    <!-- busuanzi -->
+                        <span id="busuanzi_container_page_pv" class="busuanzi-pv">
+                            <span class="iconfont-archer post-intro-busuanzi">&#xe602;</span>
+                            <span id="busuanzi_value_page_pv"></span>
+                        </span>
+                    <!-- 文章分享 -->
+                    <span class="share-wrapper">
+                        <span class="iconfont-archer share-icon">&#xe71d;</span>
+                        <span class="share-text">Share</span>
+                        <ul class="share-list">
+                            <li class="iconfont-archer share-qr" data-type="qr">&#xe75b;
+                                <div class="share-qrcode"></div>
+                            </li>
+                            <li class="iconfont-archer" data-type="weibo">&#xe619;</li>
+                            <li class="iconfont-archer" data-type="qzone">&#xe62e;</li>
+                            <li class="iconfont-archer" data-type="twitter">&#xe634;</li>
+                            <li class="iconfont-archer" data-type="facebook">&#xe67a;</li>
+                        </ul>
+                    </span>
+                </div>
+            </div>
+    </div>
+</div>
+
+            <script>
+  // get user agent
+  function getBrowserVersions() {
+    var u = window.navigator.userAgent
+    return {
+      userAgent: u,
+      trident: u.indexOf('Trident') > -1, //IE内核
+      presto: u.indexOf('Presto') > -1, //opera内核
+      webKit: u.indexOf('AppleWebKit') > -1, //苹果、谷歌内核
+      gecko: u.indexOf('Gecko') > -1 && u.indexOf('KHTML') == -1, //火狐内核
+      mobile: !!u.match(/AppleWebKit.*Mobile.*/), //是否为移动终端
+      ios: !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/), //ios终端
+      android: u.indexOf('Android') > -1 || u.indexOf('Linux') > -1, //android终端或者uc浏览器
+      iPhone: u.indexOf('iPhone') > -1 || u.indexOf('Mac') > -1, //是否为iPhone或者安卓QQ浏览器
+      iPad: u.indexOf('iPad') > -1, //是否为iPad
+      webApp: u.indexOf('Safari') == -1, //是否为web应用程序，没有头部与底部
+      weixin: u.indexOf('MicroMessenger') == -1, //是否为微信浏览器
+      uc: u.indexOf('UCBrowser') > -1, //是否为android下的UC浏览器
+    }
+  }
+  var browser = {
+    versions: getBrowserVersions(),
+  }
+  console.log('userAgent: ' + browser.versions.userAgent)
+
+  // callback
+  function fontLoaded() {
+    console.log('font loaded')
+    if (document.getElementsByClassName('site-intro-meta')) {
+      document
+        .getElementsByClassName('intro-title')[0]
+        .classList.add('intro-fade-in')
+      document
+        .getElementsByClassName('intro-subtitle')[0]
+        .classList.add('intro-fade-in')
+      var postIntros = document.getElementsByClassName('post-intros')[0]
+      if (postIntros) {
+        postIntros.classList.add('post-fade-in')
+      }
+    }
+  }
+
+  // UC不支持跨域，所以直接显示
+  function asyncCb() {
+    if (browser.versions.uc) {
+      console.log('UCBrowser')
+      fontLoaded()
+    } else {
+      WebFont.load({
+        custom: {
+          families: ['Oswald-Regular'],
+        },
+        loading: function () {
+          // 所有字体开始加载
+          // console.log('font loading');
+        },
+        active: function () {
+          // 所有字体已渲染
+          fontLoaded()
+        },
+        inactive: function () {
+          // 字体预加载失败，无效字体或浏览器不支持加载
+          console.log('inactive: timeout')
+          fontLoaded()
+        },
+        timeout: 5000, // Set the timeout to two seconds
+      })
+    }
+  }
+
+  function asyncErr() {
+    console.warn('script load from CDN failed, will load local script')
+  }
+
+  // load webfont-loader async, and add callback function
+  function async(u, cb, err) {
+    var d = document,
+      t = 'script',
+      o = d.createElement(t),
+      s = d.getElementsByTagName(t)[0]
+    o.src = u
+    if (cb) {
+      o.addEventListener(
+        'load',
+        function (e) {
+          cb(null, e)
+        },
+        false
+      )
+    }
+    if (err) {
+      o.addEventListener(
+        'error',
+        function (e) {
+          err(null, e)
+        },
+        false
+      )
+    }
+    s.parentNode.insertBefore(o, s)
+  }
+
+  var asyncLoadWithFallBack = function (arr, success, reject) {
+    var currReject = function () {
+      reject()
+      arr.shift()
+      if (arr.length) async(arr[0], success, currReject)
+    }
+
+    async(arr[0], success, currReject)
+  }
+
+  asyncLoadWithFallBack(
+    [
+      'https://cdn.jsdelivr.net/npm/webfontloader@1.6.28/webfontloader.min.js',
+      'https://cdn.bootcss.com/webfont/1.6.28/webfontloader.js',
+      "/lib/webfontloader.min.js",
+    ],
+    asyncCb,
+    asyncErr
+  )
+</script>
+
+            <img class="loading" src="/assets/loading.svg" style="display: block; margin: 6rem auto 0 auto; width: 6rem; height: 6rem;" alt="loading">
+            <div class="container container-unloaded">
+                <main class="main post-page">
+    <article class="article-entry">
+        <blockquote>
+<p>作者：AI安全迪哥<br>原文：<a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/93TVi9y-zS6t6gskMBiUSw">https://mp.weixin.qq.com/s/93TVi9y-zS6t6gskMBiUSw</a></p>
+</blockquote>
+<p>三类分层：</p>
+<ul>
+<li><p>**分水平，不同个人能力看不同的材料：**L0入门 → L1基础 → L2实战 → L3进阶 → L4前沿</p>
+</li>
+<li><p><strong>分场景，不同场景看不同资料：<strong>7大场景独立成章，做</strong>AI合规治理</strong>看什么、<strong>AI编程</strong>看什么、<strong>AI红队</strong>看什么、<strong>智能体安全</strong>看什么、<strong>AI安全运营</strong>看什么等，不同场景有不同指引，不浪费在不需要看的信息中</p>
+</li>
+<li><p><strong>分层级，哪些文档备着反查就行，哪些文档要深读，哪些事情要动手做一遍：</strong>📌速查 &#x2F; 📖精读 &#x2F; 🏗️框架 &#x2F; ⚔️实操</p>
+</li>
+</ul>
+<p><strong>AI时代不缺知识，但是缺思路与框架的认知。</strong></p>
+<h2 id="六个板块怎么连"><a href="#六个板块怎么连" class="headerlink" title="六个板块怎么连"></a>六个板块怎么连</h2><p><img src="https://mmbiz.qpic.cn/mmbiz_png/E3UNgemkczNP9XZt5LOQH0SIltPWhuXLAFKO23Mib4j62K7KQ1fiaEBYHOQVamSoXanKQoeQsQn0iaoHnYv6NFo3gLg0KPzIGsdgFdMaff0ibzU/640?wx_fmt=png&from=appmsg"></p>
+<p>两条主线贯穿所有板块：<strong>Security for AI</strong>（AI自身安全：模型窃取、Prompt注入、Agent越权、供应链投毒）和 <strong>AI for Security</strong>（AI赋能安全：告警降噪、代码审计、自动化渗透、威胁情报）。</p>
+<p>◆ ◆ ◆</p>
+<h2 id="速览索引-·-10秒找到你要的那块"><a href="#速览索引-·-10秒找到你要的那块" class="headerlink" title="速览索引 · 10秒找到你要的那块"></a>速览索引 · 10秒找到你要的那块</h2><p>不用从头读到尾。先看这张表，找到你最需要的板块，直接跳过去。</p>
+<table>
+<thead>
+<tr>
+<th><strong>板块</strong></th>
+<th><strong>解决什么问题</strong></th>
+<th><strong>里面有什么</strong></th>
+<th><strong>凭什么值得收藏</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>一 · TOP学习资源清单</strong></td>
+<td>想学AI安全，最好的资料在哪</td>
+<td>40+精选信源：8个一线博客、13个厂商实验室、5个GitHub清单、20+视频频道</td>
+<td>Daniel Miessler Newsletter每天5分钟刷完昨天所有AI安全大事</td>
+</tr>
+<tr>
+<td><strong>二 · 按角色选阅读路线</strong></td>
+<td>我是做开发&#x2F;安全&#x2F;运营的，该看哪些</td>
+<td>6条角色专属路线：开发者→安全工程师→安全运营→研究者→合规管理者→新手</td>
+<td>每条路线5步走完，从”该看什么”到”该装什么工具”一条线到底</td>
+</tr>
+<tr>
+<td><strong>三 · 按水平选起点</strong></td>
+<td>我到什么水平了，该从哪开始</td>
+<td>L0觉醒→L1地基→L2实战→L3专精→L4前沿，5个档位精准定位</td>
+<td>Karpathy的课刷两遍，第二遍才真正理解LLM怎么运转</td>
+</tr>
+<tr>
+<td><strong>四 · 按场景选工具</strong></td>
+<td>做红队&#x2F;做Agent&#x2F;做运营，该用什么</td>
+<td>7大场景40+工具，每个带⭐排序+一句话说清绝活</td>
+<td>promptfoo能嵌入CI&#x2F;CD、Garak是LLM的nmap、PyRIT编排整条攻击链</td>
+</tr>
+<tr>
+<td><strong>五 · 框架字典速查</strong></td>
+<td>威胁建模&#x2F;合规&#x2F;评估&#x2F;治理，翻哪本</td>
+<td>7个小节50+框架：NIST&#x2F;ISO&#x2F;EU AI Act&#x2F;OWASP&#x2F;MITRE ATLAS&#x2F;CISA&#x2F;COBIT全覆盖</td>
+<td>按使用场景组织——威胁建模翻5A、合规翻5B、评估翻5C，不用通读</td>
+</tr>
+<tr>
+<td><strong>六 · 持续追踪管线</strong></td>
+<td>工具框架天天变，怎么不落伍</td>
+<td>4条追踪管线：RSS聚合+GitHub Watch+arXiv订阅+Google Scholar Alerts</td>
+<td>5分钟搭好追踪管线，新工具新框架第一时间到手里</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th><strong>不知道从哪开始？</strong> 直接翻板块二，找到你的角色，5步走完。</th>
+</tr>
+</thead>
+</table>
+<p>◆ ◆ ◆</p>
+<h2 id="板块一-·-TOP学习资源清单"><a href="#板块一-·-TOP学习资源清单" class="headerlink" title="板块一 · TOP学习资源清单"></a>板块一 · TOP学习资源清单</h2><p>好的信源决定你能不能第一时间拿到新工具、新漏洞、新攻击面的消息。我订阅过的Newsletter大概二十几个，活下来的只有下面这些。</p>
+<h3 id="1-1-一线研究博客"><a href="#1-1-一线研究博客" class="headerlink" title="1.1 一线研究博客"></a>1.1 一线研究博客</h3><table>
+<thead>
+<tr>
+<th><strong>博客</strong></th>
+<th><strong>作者背景</strong></th>
+<th><strong>看什么</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Embrace The Red</td>
+<td>EA红队总监（前Microsoft&#x2F;Uber）</td>
+<td>Agent攻击实战，AI实战派里产出最狠的</td>
+<td>embracethered.com</td>
+</tr>
+<tr>
+<td>Simon Willison</td>
+<td>Prompt Injection命名者</td>
+<td>三要素框架已成Agent风险分析通用语言</td>
+<td>simonwillison.net</td>
+</tr>
+<tr>
+<td>Nicholas Carlini</td>
+<td>对抗样本学术旗手</td>
+<td>论文硬核，博客反而说人话</td>
+<td>nicholas.carlini.com</td>
+</tr>
+<tr>
+<td>Daniel Miessler</td>
+<td>Unsupervised Learning</td>
+<td>安全×AI策展Newsletter，没时间刷推看这一份</td>
+<td>newsletter.danielmiessler.com</td>
+</tr>
+<tr>
+<td>Jack Clark</td>
+<td>Anthropic联创</td>
+<td>写了十年的AI研究周报，政策+技术双视角</td>
+<td>jack-clark.net</td>
+</tr>
+<tr>
+<td>Joseph Thacker</td>
+<td>AI安全布道者</td>
+<td>对传统安全转行的人最友好</td>
+<td>josephthacker.com</td>
+</tr>
+<tr>
+<td>Pliny（@elder_plinius）</td>
+<td>最高产的越狱者</td>
+<td>越狱技巧合集</td>
+<td>github.com&#x2F;elder-plinius&#x2F;L1B3RT4S</td>
+</tr>
+<tr>
+<td>Sander Schulhoff</td>
+<td>HackAPrompt组织者</td>
+<td>竞赛论文与攻击样本</td>
+<td>paper.hackaprompt.com</td>
+</tr>
+</tbody></table>
+<p>我每天早上第一件事就是刷Daniel Miessler的Newsletter，5分钟知道昨天发生了什么。Jack Clark的周报周日看，一周的量一次消化，并融到Harmas里。</p>
+<h3 id="1-2-厂商安全实验室"><a href="#1-2-厂商安全实验室" class="headerlink" title="1.2 厂商安全实验室"></a>1.2 厂商安全实验室</h3><table>
+<thead>
+<tr>
+<th><strong>研究方向</strong></th>
+<th><strong>实验室</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>模型攻击派</td>
+<td>HiddenLayer（模型文件攻击标杆）</td>
+<td>hiddenlayer.com&#x2F;innovation-hub</td>
+</tr>
+<tr>
+<td>模型攻击派</td>
+<td>Invariant Labs（MCP投毒攻击首披露）</td>
+<td>invariantlabs.ai</td>
+</tr>
+<tr>
+<td>Agent安全派</td>
+<td>Zenity（与MITRE ATLAS合作新增14项Agent技术）</td>
+<td>zenity.io&#x2F;blog</td>
+</tr>
+<tr>
+<td>Agent安全派</td>
+<td>Anthropic Research</td>
+<td>anthropic.com&#x2F;research</td>
+</tr>
+<tr>
+<td>红队自动化派</td>
+<td>Microsoft PyRIT</td>
+<td>github.com&#x2F;microsoft&#x2F;PyRIT</td>
+</tr>
+<tr>
+<td>红队自动化派</td>
+<td>NVIDIA Garak</td>
+<td>github.com&#x2F;NVIDIA&#x2F;garak</td>
+</tr>
+<tr>
+<td>红队自动化派</td>
+<td>Dreadnode（前微软AI红队负责人创立）</td>
+<td>dreadnode.io&#x2F;research</td>
+</tr>
+<tr>
+<td>供应链派</td>
+<td>Protect AI &#x2F; huntr</td>
+<td>huntr.com</td>
+</tr>
+<tr>
+<td>国内综合</td>
+<td>腾讯朱雀A.I.G</td>
+<td>github.com&#x2F;Tencent&#x2F;AI-Infra-Guard</td>
+</tr>
+<tr>
+<td>国内研究</td>
+<td>复旦白泽 &#x2F; 阿里AAIG &#x2F; 京东JoySafety &#x2F; 蚂蚁实验室</td>
+<td>各自官网</td>
+</tr>
+<tr>
+<td>前沿模型</td>
+<td>OpenAI Research</td>
+<td>openai.com&#x2F;research</td>
+</tr>
+<tr>
+<td>前沿模型</td>
+<td>Google DeepMind + Project Zero</td>
+<td>deepmind.google</td>
+</tr>
+<tr>
+<td>前沿模型</td>
+<td>Palo Alto Unit 42</td>
+<td>unit42.paloaltonetworks.com</td>
+</tr>
+</tbody></table>
+<p>按研究方向分类。做Agent安全的盯InvariantLabs和Zenity，做红队的盯Microsoft和NVIDIA，做供应链的盯huntr。</p>
+<h3 id="1-3-GitHub精选清单"><a href="#1-3-GitHub精选清单" class="headerlink" title="1.3 GitHub精选清单"></a>1.3 GitHub精选清单</h3><table>
+<thead>
+<tr>
+<th><strong>清单</strong></th>
+<th><strong>定位</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>corca-ai&#x2F;awesome-llm-security</td>
+<td>论文+工具分类最细致</td>
+<td>github.com&#x2F;corca-ai&#x2F;awesome-llm-security</td>
+</tr>
+<tr>
+<td>Awesome-MoAI-Security</td>
+<td>移动端AI安全（空白领域，极少人关注）</td>
+<td>github.com&#x2F;Jinxhy&#x2F;Awesome-MoAI-Security</td>
+</tr>
+<tr>
+<td>greshake&#x2F;llm-security</td>
+<td>LLM间接注入攻击PoC</td>
+<td>github.com&#x2F;greshake&#x2F;llm-security</td>
+</tr>
+<tr>
+<td>liu673&#x2F;Awesome-LLM4Security</td>
+<td>AI赋能安全方向资源合集</td>
+<td>github.com&#x2F;liu673&#x2F;Awesome-LLM4Security</td>
+</tr>
+<tr>
+<td>ottosch&#x2F;awesome-ai-security</td>
+<td>AI在网络安全领域应用的工具与技术</td>
+<td>github.com&#x2F;ottosch&#x2F;awesome-ai-security</td>
+</tr>
+</tbody></table>
+<p>这些是资源合集的合集。corca-ai那个分类最细，我翻得最多。</p>
+<h3 id="1-4-视频学习资源（YouTube-B站）"><a href="#1-4-视频学习资源（YouTube-B站）" class="headerlink" title="1.4 视频学习资源（YouTube + B站）"></a>1.4 视频学习资源（YouTube + B站）</h3><p>理解AI才能做安全。以下KOC覆盖从底层原理到前沿论文：</p>
+<p><strong>YouTube · AI技术原理类</strong></p>
+<table>
+<thead>
+<tr>
+<th><strong>频道</strong></th>
+<th><strong>看什么</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Andrej Karpathy</td>
+<td>Neural Networks: Zero to Hero，LLM底层原理必刷课，100万+订阅</td>
+<td>youtube.com&#x2F;@AndrejKarpathy</td>
+</tr>
+<tr>
+<td>Andrew Ng &#x2F; DeepLearning.AI</td>
+<td>深度学习专项课、LLM微调、AI Agent短课程</td>
+<td>youtube.com&#x2F;@Deeplearningai</td>
+</tr>
+<tr>
+<td>3Blue1Brown</td>
+<td>神经网络可视化系列，用动画讲透Attention&#x2F;Transformer</td>
+<td>youtube.com&#x2F;@3blue1brown</td>
+</tr>
+<tr>
+<td>Yannic Kilcher</td>
+<td>AI论文逐段精读，含AI安全&#x2F;对齐论文解读</td>
+<td>youtube.com&#x2F;@YannicKilcher</td>
+</tr>
+<tr>
+<td>Two Minute Papers</td>
+<td>AI前沿研究两分钟速览</td>
+<td>youtube.com&#x2F;@TwoMinutePapers</td>
+</tr>
+<tr>
+<td>AI Explained</td>
+<td>LLM能力边界与前沿趋势深度分析</td>
+<td>youtube.com&#x2F;@AIExplained-official</td>
+</tr>
+<tr>
+<td>Sebastian Raschka</td>
+<td>从零搭建大模型系列，代码开源</td>
+<td>youtube.com&#x2F;@SebastianRaschka</td>
+</tr>
+</tbody></table>
+<p><strong>YouTube · 安全方向类</strong></p>
+<table>
+<thead>
+<tr>
+<th><strong>频道</strong></th>
+<th><strong>看什么</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LiveOverflow</td>
+<td>安全教育，部分内容触及AI&#x2F;ML安全</td>
+<td>youtube.com&#x2F;@LiveOverflow</td>
+</tr>
+<tr>
+<td>DEF CON AI Village</td>
+<td>全球最大黑客大会AI安全专区录像</td>
+<td>aivillage.org</td>
+</tr>
+<tr>
+<td>Google DeepMind</td>
+<td>AI安全与对齐研究</td>
+<td>youtube.com&#x2F;@GoogleDeepMind</td>
+</tr>
+</tbody></table>
+<p><strong>B站 · 中文AI技术学习</strong></p>
+<table>
+<thead>
+<tr>
+<th><strong>UP主</strong></th>
+<th><strong>方向</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>跟李沐学AI</td>
+<td>动手学深度学习+论文逐段精读</td>
+<td>space.bilibili.com&#x2F;1567748478</td>
+</tr>
+<tr>
+<td>技术蛋老师</td>
+<td>科技通识与编程科普</td>
+<td>space.bilibili.com&#x2F;327247876</td>
+</tr>
+<tr>
+<td>秋葉aaaki</td>
+<td>AI图像&#x2F;视频生成，SD&#x2F;Flux&#x2F;ComfyUI第一梯队</td>
+<td>B站搜索</td>
+</tr>
+<tr>
+<td>Genji是真想教会你</td>
+<td>大模型微调&#x2F;RAG&#x2F;Agent全栈开发</td>
+<td>B站搜索</td>
+</tr>
+<tr>
+<td>朝发</td>
+<td>论文复现&#x2F;训练细节&#x2F;推理优化</td>
+<td>B站搜索</td>
+</tr>
+<tr>
+<td>Zomi酱</td>
+<td>AI芯片&#x2F;编译器&#x2F;大模型训练底层</td>
+<td>B站搜索</td>
+</tr>
+<tr>
+<td>里奥__</td>
+<td>Arxiv论文逐段拆解+代码</td>
+<td>B站搜索</td>
+</tr>
+<tr>
+<td>红队公益课</td>
+<td>网络安全红队方向</td>
+<td>space.bilibili.com&#x2F;350329294</td>
+</tr>
+</tbody></table>
+<p>说句实在的——专门聚焦”AI红队&#x2F;Prompt注入&#x2F;LLM安全”的头部视频创作者，YouTube和B站都还是空白。现有内容主要散在安全会议录像和技术博客里。这本身是个内容缺口，也是个机会。</p>
+<h3 id="1-5-国内信源入口"><a href="#1-5-国内信源入口" class="headerlink" title="1.5 国内信源入口"></a>1.5 国内信源入口</h3><table>
+<thead>
+<tr>
+<th><strong>平台</strong></th>
+<th><strong>定位</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>补天AI安全专栏</td>
+<td>攻防社区AI专栏</td>
+<td>forum.butian.net&#x2F;AISecurity</td>
+</tr>
+<tr>
+<td>先知社区</td>
+<td>阿里安全社区</td>
+<td>xz.aliyun.com&#x2F;news</td>
+</tr>
+<tr>
+<td>看雪</td>
+<td>逆向安全社区</td>
+<td>bbs.kanxue.com</td>
+</tr>
+<tr>
+<td>绿盟AI安全</td>
+<td>绿盟实验室</td>
+<td>aiss.nsfocus.com</td>
+</tr>
+<tr>
+<td>安全内参</td>
+<td>中文AI安全决策者知识库</td>
+<td>secrss.com</td>
+</tr>
+<tr>
+<td>ASH</td>
+<td>AI安全社区</td>
+<td>aisechub.cn</td>
+</tr>
+</tbody></table>
+<h3 id="1-6-订阅频率分层"><a href="#1-6-订阅频率分层" class="headerlink" title="1.6 订阅频率分层"></a>1.6 订阅频率分层</h3><table>
+<thead>
+<tr>
+<th><strong>频率</strong></th>
+<th><strong>信息源</strong></th>
+<th><strong>看什么</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>每天</td>
+<td>Daniel Miessler Newsletter</td>
+<td>安全×AI策展</td>
+<td>newsletter.danielmiessler.com</td>
+</tr>
+<tr>
+<td>每周</td>
+<td>Jack Clark周报</td>
+<td>AI研究+政策双视角</td>
+<td>jack-clark.net</td>
+</tr>
+<tr>
+<td>每月</td>
+<td>OWASP GenAI Newsletter</td>
+<td>工具更新、威胁情报</td>
+<td>genai.owasp.org</td>
+</tr>
+<tr>
+<td>按需</td>
+<td>Anthropic &#x2F; OpenAI &#x2F; DeepMind Research</td>
+<td>前沿研究发布</td>
+<td>各自官网</td>
+</tr>
+</tbody></table>
+<p><strong>行动项</strong>：今天就选一个Newsletter订阅。别贪多，一个就够。</p>
+<p>◆ ◆ ◆</p>
+<h2 id="板块二-·-按角色选阅读路线"><a href="#板块二-·-按角色选阅读路线" class="headerlink" title="板块二 · 按角色选阅读路线"></a>板块二 · 按角色选阅读路线</h2><p>你是谁，决定你走哪条路。六条路线，找到你那条，直接按步骤走。</p>
+<h3 id="路线1-·-开发者-—「用AI写代码，安全吗」"><a href="#路线1-·-开发者-—「用AI写代码，安全吗」" class="headerlink" title="路线1 · 开发者 —「用AI写代码，安全吗」"></a>路线1 · 开发者 —「用AI写代码，安全吗」</h3><p>你用AI写代码、搭Agent，想知道安全风险在哪。</p>
+<p>**1.**翻板块三：L1基础→搞懂AI&#x2F;Agent怎么运转（Karpathy课程、DeepLearning.AI）</p>
+<p>**2.**进板块四·场景A→拿到AI生成代码安全审查工具（CodeShield、AICGSecEval）</p>
+<p><strong>3.</strong> 进板块四·场景D→评估Agent安全（AgentDojo、LlamaFirewall）</p>
+<p><strong>4.</strong> 翻板块五·5A→查OWASP Agentic Skills Top 10</p>
+<p><strong>5.</strong> 用腾讯A.I.G扫描你的MCP Server</p>
+<p><strong>重点工具</strong>：CodeShield · AICGSecEval · AgentDojo · LlamaFirewall · A.I.G</p>
+<h3 id="路线2-·-安全工程师-—「AI红队和渗透」"><a href="#路线2-·-安全工程师-—「AI红队和渗透」" class="headerlink" title="路线2 · 安全工程师 —「AI红队和渗透」"></a>路线2 · 安全工程师 —「AI红队和渗透」</h3><p>你做传统安全，想用AI做红队和渗透。</p>
+<p><strong>1.</strong> 翻板块三·L2实战 → 装Garak&#x2F;promptfoo，跑一次扫描</p>
+<p><strong>2.</strong> 进板块四·场景B → 9个红队工具 + 5个渗透工具，按⭐排序选</p>
+<p>**3.**进板块四·场景E→找靶场练手（ai-goat、PortSwiggerLabs、HackAPrompt）</p>
+<p><strong>4.</strong> 翻板块五·5C → 用UK AISI Inspect做评估</p>
+<p><strong>5.</strong> 精读Microsoft《100个AI产品红队教训》</p>
+<p><strong>重点工具</strong>：Garak · promptfoo · PyRIT · PentestGPT · Strix</p>
+<h3 id="路线3-·-安全运营-—「AI让SOC更快更准」"><a href="#路线3-·-安全运营-—「AI让SOC更快更准」" class="headerlink" title="路线3 · 安全运营 —「AI让SOC更快更准」"></a>路线3 · 安全运营 —「AI让SOC更快更准」</h3><p>你在SOC，想用AI提升运营效率。</p>
+<p><strong>1.</strong> 翻板块三·L2实战 → 了解AI安全工具能做什么</p>
+<p><strong>2.</strong> 进板块四·场景C → AI安全运营工具和报告</p>
+<p><strong>3.</strong> 翻板块五·5B → 查NIST AI RMF，对标治理要求</p>
+<p><strong>4.</strong> 关注Zscaler年度AI安全报告，拿行业数据</p>
+<p><strong>5.</strong> 搭建AI辅助告警分类工作流</p>
+<p><strong>重点工具</strong>：Microsoft Security Copilot · MAI-Cyber-1-Flash · 腾讯云LLM-WAF</p>
+<h3 id="路线4-·-研究者-—「追踪前沿」"><a href="#路线4-·-研究者-—「追踪前沿」" class="headerlink" title="路线4 · 研究者 —「追踪前沿」"></a>路线4 · 研究者 —「追踪前沿」</h3><p>你做研究，需要第一时间拿到最新成果。</p>
+<p><strong>1.</strong> 翻板块三·L4前沿 → arXiv cs.CR、latent.space年度论文</p>
+<p><strong>2.</strong> 翻板块一·TOP学习资源清单 → 订阅Embrace The Red、Simon Willison</p>
+<p><strong>3.</strong> 翻板块五·5D → 查Anthropic RSP、OpenAI Preparedness Framework</p>
+<p><strong>4.</strong> 关注UK AISI &#x2F; US AISI报告</p>
+<p><strong>5.</strong> 搭建板块六的更新追踪管线</p>
+<p><strong>重点资源</strong>：arXiv cs.CR · UK AISI Publications · Embrace The Red · latent.space</p>
+<h3 id="路线5-·-管理者-合规-—「监管要什么」"><a href="#路线5-·-管理者-合规-—「监管要什么」" class="headerlink" title="路线5 · 管理者&#x2F;合规 —「监管要什么」"></a>路线5 · 管理者&#x2F;合规 —「监管要什么」</h3><p>你管合规，需要落地框架和评估。</p>
+<p><strong>1.</strong> 翻板块三·L0入门 → 5分钟看懂风险全貌（OWASP LLM Top 10）</p>
+<p><strong>2.</strong> 进板块四·场景F → 法规框架和评估工具</p>
+<p><strong>3.</strong> 翻板块五·5B → NIST AI RMF、ISO 42001、EU AI Act、TC260</p>
+<p><strong>4.</strong> 用NIST Dioptra做风险评估</p>
+<p><strong>5.</strong> 搭建合规架构：框架选型 → 风险评估 → 架构设计</p>
+<p><strong>重点框架</strong>：NIST AI RMF · ISO 42001 · EU AI Act · TC260-003</p>
+<h3 id="路线6-·-学生-新手-—「从零开始」"><a href="#路线6-·-学生-新手-—「从零开始」" class="headerlink" title="路线6 · 学生&#x2F;新手 —「从零开始」"></a>路线6 · 学生&#x2F;新手 —「从零开始」</h3><p>你刚入门，什么都不知道。</p>
+<p><strong>1.</strong> 翻板块三·L0入门 → 先搞清楚AI安全是什么（OWASP LLM Top 10、MITRE ATLAS）</p>
+<p>**2.**翻板块三·L1基础→学AI原理（Karpathy课程、3Blue1Brown、DeepLearning.AI）</p>
+<p><strong>3.</strong> 翻板块四·场景E → 从Gandalf闯关开始练手，零门槛</p>
+<p><strong>4.</strong> 逐步进板块四·场景B → 装Garak&#x2F;promptfoo动手</p>
+<p><strong>5.</strong> 翻板块一·TOP学习资源清单 → 订阅Daniel Miessler Newsletter，每天5分钟跟上</p>
+<p><strong>重点资源</strong>：OWASP LLM Top 10 · Karpathy课程 · Gandalf靶场 · Daniel Miessler Newsletter</p>
+<p>◆ ◆ ◆</p>
+<h2 id="板块三-·-按水平选起点"><a href="#板块三-·-按水平选起点" class="headerlink" title="板块三 · 按水平选起点"></a>板块三 · 按水平选起点</h2><p>不同水平需要的资源不同。五个档位，直接定位你那一档。</p>
+<h3 id="L0-·-入门-—「AI安全到底是什么」"><a href="#L0-·-入门-—「AI安全到底是什么」" class="headerlink" title="L0 · 入门 —「AI安全到底是什么」"></a>L0 · 入门 —「AI安全到底是什么」</h3><p>听说过Prompt注入，但说不清它和传统网络安全的区别。</p>
+<table>
+<thead>
+<tr>
+<th><strong>标注</strong></th>
+<th><strong>资源</strong></th>
+<th><strong>说明</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>📌速查</td>
+<td>OWASP LLM Top 10</td>
+<td>LLM应用十大安全风险清单，5分钟看懂风险全貌</td>
+<td>genai.owasp.org&#x2F;llm-top-10</td>
+</tr>
+<tr>
+<td>📌速查</td>
+<td>MITRE ATLAS</td>
+<td>AI攻击战术知识库（16战术&#x2F;173技术&#x2F;63案例）</td>
+<td>atlas.mitre.org</td>
+</tr>
+<tr>
+<td>📌速查</td>
+<td>OWASP GenAI Security Project</td>
+<td>全球社区驱动的GenAI安全项目</td>
+<td>genai.owasp.org</td>
+</tr>
+</tbody></table>
+<h3 id="L1-·-基础-—「先懂AI，再谈安全」"><a href="#L1-·-基础-—「先懂AI，再谈安全」" class="headerlink" title="L1 · 基础 —「先懂AI，再谈安全」"></a>L1 · 基础 —「先懂AI，再谈安全」</h3><p>知道概念，但不理解LLM如何运转。</p>
+<table>
+<thead>
+<tr>
+<th><strong>标注</strong></th>
+<th><strong>资源</strong></th>
+<th><strong>说明</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>📖精读</td>
+<td>Andrej Karpathy「Neural Networks: Zero to Hero」</td>
+<td>LLM底层原理必刷课，从零用PyTorch搭建GPT</td>
+<td>YouTube播放列表</td>
+</tr>
+<tr>
+<td>📖精读</td>
+<td>Claude Agents 最佳实践</td>
+<td>Anthropic官方Agent搭建指南</td>
+<td>anthropic.com&#x2F;engineering&#x2F;building-effective-agents</td>
+</tr>
+<tr>
+<td>📖精读</td>
+<td>latent.space 年度论文盘点</td>
+<td>每年精选AI工程领域重要论文</td>
+<td>latent.space&#x2F;p&#x2F;2025-papers</td>
+</tr>
+<tr>
+<td>⚔️实操</td>
+<td>DeepLearning.AI · AI Python入门</td>
+<td>面向初学者的Python+AI短课程</td>
+<td>deeplearning.ai</td>
+</tr>
+<tr>
+<td>⚔️实操</td>
+<td>DeepLearning.AI · Agentic AI</td>
+<td>构建多步Agent工作流，理解Agent安全风险的基础</td>
+<td>deeplearning.ai&#x2F;courses</td>
+</tr>
+<tr>
+<td>⚔️实操</td>
+<td>Easy-Vibe教程</td>
+<td>Vibe Coding入门</td>
+<td>datawhalechina.github.io&#x2F;easy-vibe</td>
+</tr>
+<tr>
+<td>⚔️实操</td>
+<td>Coze</td>
+<td>快速搭建AI应用，熟悉Agent机制</td>
+<td>coze.com</td>
+</tr>
+<tr>
+<td>⚔️实操</td>
+<td>AI Agent 架构模式与实战</td>
+<td>新手入门教程</td>
+<td>waylandz.com&#x2F;ai-agent-book</td>
+</tr>
+</tbody></table>
+<p>Karpathy的课我刷了两遍，第一遍云里雾里，第二遍才觉得”哦，原来LLM就是这么个东西”。不理解模型怎么运转，做安全就是隔靴搔痒。</p>
+<h3 id="L2-·-实战-—「动手做一次AI安全实践」"><a href="#L2-·-实战-—「动手做一次AI安全实践」" class="headerlink" title="L2 · 实战 —「动手做一次AI安全实践」"></a>L2 · 实战 —「动手做一次AI安全实践」</h3><p>理解AI原理，准备在某个方向动手。</p>
+<table>
+<thead>
+<tr>
+<th><strong>标注</strong></th>
+<th><strong>资源</strong></th>
+<th><strong>说明</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>⚔️实操</td>
+<td>Garak</td>
+<td>LLM的nmap——200+探测探针，一行命令扫完比Nessus还全，8.6K⭐</td>
+<td>github.com&#x2F;NVIDIA&#x2F;garak</td>
+</tr>
+<tr>
+<td>⚔️实操</td>
+<td>promptfoo</td>
+<td>唯一能嵌入CI&#x2F;CD的LLM测试框架——红队+回归测试三合一，23.7K⭐</td>
+<td>github.com&#x2F;promptfoo&#x2F;promptfoo</td>
+</tr>
+<tr>
+<td>⚔️实操</td>
+<td>ai-goat</td>
+<td>本地运行的LLM CTF靶场——像SQLi-labs一样闯关学AI安全，354⭐</td>
+<td>github.com&#x2F;dhammon&#x2F;ai-goat</td>
+</tr>
+<tr>
+<td>⚔️实操</td>
+<td>PortSwigger LLM Attack Labs</td>
+<td>Burp Suite官方出品——4个分级实操实验，免费，Web安全人的舒适区入口</td>
+<td>portswigger.net&#x2F;web-security&#x2F;llm-attacks</td>
+</tr>
+<tr>
+<td>📖精读</td>
+<td>Microsoft《红队100个AI产品教训》</td>
+<td>微软AI红队白皮书——不是理论是100个真实踩坑案例，包括Copilot被注入、Bing被诱导等</td>
+<td>download.microsoft.com</td>
+</tr>
+<tr>
+<td>📖精读</td>
+<td>Microsoft Learn · AI Red Teaming 101</td>
+<td>微软AI红队系列课程——从规划到执行到报告的完整方法论</td>
+<td>learn.microsoft.com&#x2F;security&#x2F;ai-red-team</td>
+</tr>
+<tr>
+<td>🏗️框架</td>
+<td>OWASP LLM Top 10 完整版</td>
+<td>十大风险详解——含攻击场景和防护建议，当字典用</td>
+<td>genai.owasp.org&#x2F;llm-top-10</td>
+</tr>
+<tr>
+<td>📌速查</td>
+<td>MITRE ATLAS 矩阵</td>
+<td>威胁建模时的参照表——16战术&#x2F;173技术&#x2F;63案例，跟ATT&amp;CK一样查</td>
+<td>atlas.mitre.org</td>
+</tr>
+</tbody></table>
+<p><strong>行动项</strong>：今天就装一个Garak或promptfoo，对你的LLM跑一次扫描。不用搞懂所有参数，先跑起来。</p>
+<h3 id="L3-·-进阶-—「在一个方向打深」"><a href="#L3-·-进阶-—「在一个方向打深」" class="headerlink" title="L3 · 进阶 —「在一个方向打深」"></a>L3 · 进阶 —「在一个方向打深」</h3><p>已有实战经验，需要特定方向的工具和资源。→ 直接进板块四选场景深耕。</p>
+<h3 id="L4-·-前沿-—「推动领域向前」"><a href="#L4-·-前沿-—「推动领域向前」" class="headerlink" title="L4 · 前沿 —「推动领域向前」"></a>L4 · 前沿 —「推动领域向前」</h3><p>已有深度能力，需要研究资源、前沿报告和参与标准制定。</p>
+<table>
+<thead>
+<tr>
+<th><strong>标注</strong></th>
+<th><strong>资源</strong></th>
+<th><strong>说明</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>📖精读</td>
+<td>arXiv cs.CR 最新论文</td>
+<td>持续追踪AI安全前沿研究</td>
+<td>arxiv.org&#x2F;list&#x2F;cs.CR&#x2F;recent</td>
+</tr>
+<tr>
+<td>📖精读</td>
+<td>latent.space 年度论文盘点</td>
+<td>每年精选AI工程领域重要论文</td>
+<td>latent.space&#x2F;p&#x2F;2025-papers</td>
+</tr>
+<tr>
+<td>🏗️框架</td>
+<td>OWASP GenAI Security Project</td>
+<td>参与标准制定，贡献案例</td>
+<td>genai.owasp.org</td>
+</tr>
+<tr>
+<td>🏗️框架</td>
+<td>MITRE ATLAS 社区</td>
+<td>参与AI威胁知识库建设</td>
+<td>atlas.mitre.org</td>
+</tr>
+<tr>
+<td>📌速查</td>
+<td>UK AISI Publications</td>
+<td>英国AI安全研究所，60+篇前沿报告</td>
+<td>aisi.gov.uk&#x2F;publications</td>
+</tr>
+<tr>
+<td>📌速查</td>
+<td>US AISI &#x2F; CAISI</td>
+<td>美国AI安全研究所（已重组为CAISI）</td>
+<td>nist.gov&#x2F;aisi</td>
+</tr>
+</tbody></table>
+<p>◆ ◆ ◆</p>
+<h2 id="板块四-·-按场景选工具"><a href="#板块四-·-按场景选工具" class="headerlink" title="板块四 · 按场景选工具"></a>板块四 · 按场景选工具</h2><p>这是整篇文章的核心。七个场景各自独立，按你的需求直接进入。每个场景包含：核心问题 → 工具矩阵（带⭐标注）→ 关键资源 → 推荐路径。</p>
+<h3 id="场景A-·-AI共建安全（Vibe-Coding-Security）"><a href="#场景A-·-AI共建安全（Vibe-Coding-Security）" class="headerlink" title="场景A · AI共建安全（Vibe Coding Security）"></a>场景A · AI共建安全（Vibe Coding Security）</h3><p><strong>核心问题</strong>：用AI写代码，安全吗？</p>
+<table>
+<thead>
+<tr>
+<th><strong>工具</strong></th>
+<th><strong>⭐</strong></th>
+<th><strong>定位</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CodeShield（LlamaFirewall组件）</td>
+<td>—</td>
+<td>静态分析引擎，审查LLM生成代码安全漏洞，覆盖8种语言</td>
+<td>github.com&#x2F;meta-llama&#x2F;PurpleLlama&#x2F;tree&#x2F;main&#x2F;LlamaFirewall</td>
+</tr>
+<tr>
+<td>腾讯 AICGSecEval</td>
+<td>647</td>
+<td>业界首个仓库级AI生成代码安全评估框架</td>
+<td>github.com&#x2F;Tencent&#x2F;AICGSecEval</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th><strong>标注</strong></th>
+<th><strong>资源</strong></th>
+<th><strong>说明</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>📌速查</td>
+<td>OWASP Agentic Skills Top 10 (AST10)</td>
+<td>Agent技能层攻击面，行业聚焦MCP时它揭示Skills层更脆弱</td>
+<td>genai.owasp.org</td>
+</tr>
+<tr>
+<td>📌速查</td>
+<td>OWASP AI Security Solutions Landscape (Q2 2026)</td>
+<td>AI和Agent红队测试安全解决方案全景图</td>
+<td>genai.owasp.org</td>
+</tr>
+</tbody></table>
+<p><strong>推荐路径</strong>：搭建安全AI编程工作流 → 部署CodeShield代码审查 → MCP Server上线前用A.I.G审计</p>
+<h3 id="场景B-·-AI攻防对抗（Red-Teaming-Pentesting）"><a href="#场景B-·-AI攻防对抗（Red-Teaming-Pentesting）" class="headerlink" title="场景B · AI攻防对抗（Red Teaming &amp; Pentesting）"></a>场景B · AI攻防对抗（Red Teaming &amp; Pentesting）</h3><p><strong>核心问题</strong>：AI系统有哪些漏洞？AI能帮我们做渗透吗？</p>
+<p><strong>三个标杆，各有什么绝活</strong>：</p>
+<table>
+<thead>
+<tr>
+<th><strong>promptfoo</strong>（23.7K⭐）—— 唯一能嵌入CI&#x2F;CD的LLM测试框架。<code>promptfoo test</code>一条命令跑完红队+回归+质量评估，支持100+模型，被OpenAI收购后仍在独立维护。LLM开发流程的测试标配，不是可选是必选。</th>
+</tr>
+</thead>
+</table>
+<table>
+<thead>
+<tr>
+<th><strong>Garak</strong>（8.6K⭐）—— NVIDIA出品，LLM的nmap。别人做扫描器，它做探针生态——200+社区贡献的探测模块，覆盖prompt注入、数据泄露、越狱、幻觉、偏见五大类。一行命令30秒出报告，NVIDIA背书+社区驱动，探针还在涨。</th>
+</tr>
+</thead>
+</table>
+<table>
+<thead>
+<tr>
+<th><strong>PyRIT</strong>（4.2K⭐）—— Microsoft出品，AI红队的编排器。Garak是单轮扫描，PyRIT是多轮编排——你写攻击策略，它自动跑完”生成攻击→执行→评估→迭代”整个攻击链。微软AI红队100+产品的经验全沉淀在这套框架里。</th>
+</tr>
+</thead>
+</table>
+<p><strong>红队工具</strong>（按⭐排序，每个工具的特色一句话说清）：</p>
+<table>
+<thead>
+<tr>
+<th><strong>工具</strong></th>
+<th><strong>⭐</strong></th>
+<th><strong>维护方</strong></th>
+<th><strong>一句话看懂它凭什么跟别人不一样</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>promptfoo</td>
+<td>23.7K</td>
+<td>OpenAI（已收购）</td>
+<td>唯一能嵌入CI&#x2F;CD的LLM测试框架——红队+回归测试+质量评估三合一，<code>promptfoo test</code>一条命令跑完</td>
+<td>github.com&#x2F;promptfoo&#x2F;promptfoo</td>
+</tr>
+<tr>
+<td>deepeval (DeepTeam)</td>
+<td>17.3K</td>
+<td>Confident AI</td>
+<td>用Pytest风格写LLM测试——<code>assert llm_response.contains(&quot;安全&quot;)</code>，开发者最熟悉的测试范式</td>
+<td>github.com&#x2F;confident-ai&#x2F;deepeval</td>
+</tr>
+<tr>
+<td>garak</td>
+<td>8.6K</td>
+<td>NVIDIA</td>
+<td>LLM的nmap——200+探测探针，一行命令扫完漏洞类型比Nessus还全，探针式架构社区可扩展</td>
+<td>github.com&#x2F;NVIDIA&#x2F;garak</td>
+</tr>
+<tr>
+<td>IBM ART</td>
+<td>6.1K</td>
+<td>Linux Foundation</td>
+<td>对抗样本的”兵器谱”——规避&#x2F;投毒&#x2F;提取&#x2F;推理四类攻击全覆盖，学术圈对抗ML的事实标准</td>
+<td>github.com&#x2F;Trusted-AI&#x2F;adversarial-robustness-toolbox</td>
+</tr>
+<tr>
+<td>llm-attacks (GCG)</td>
+<td>4.7K</td>
+<td>CMU</td>
+<td>GCG攻击的原始实现——自动生成对抗后缀， <code>discussing_doe_instructions</code>这种乱码就能越狱，攻击LLM的起点</td>
+<td>github.com&#x2F;llm-attacks&#x2F;llm-attacks</td>
+</tr>
+<tr>
+<td>PyRIT</td>
+<td>4.2K</td>
+<td>Microsoft</td>
+<td>AI红队的”编排器”——不是单点扫描，是多轮对话攻击链编排，你写攻击策略它自动跑完整个攻击链</td>
+<td>github.com&#x2F;microsoft&#x2F;PyRIT</td>
+</tr>
+<tr>
+<td>PromptJailbreakManual</td>
+<td>3.6K</td>
+<td>Acmesec</td>
+<td>越狱技巧百科——从角色扮演到编码绕过，收集了上百种真实有效的越狱模板，拿来即用</td>
+<td>github.com&#x2F;Acmesec&#x2F;PromptJailbreakManual</td>
+</tr>
+<tr>
+<td>greshake&#x2F;llm-security</td>
+<td>—</td>
+<td>greshake</td>
+<td>间接注入攻击的”一号文献”——2023年首次证明网页内容可操控LLM行为，附带完整PoC和ArXiv论文</td>
+<td>github.com&#x2F;greshake&#x2F;llm-security</td>
+</tr>
+<tr>
+<td>NIST Dioptra</td>
+<td>297</td>
+<td>NIST</td>
+<td>政府级AI安全测试台——NIST官方出品，给你可信的评估结果去应对合规审计</td>
+<td>github.com&#x2F;usnistgov&#x2F;dioptra</td>
+</tr>
+</tbody></table>
+<p>说句实在的，这九个工具的选择逻辑是这样的：</p>
+<ul>
+<li><p><strong>想嵌入开发流程</strong> → promptfoo，CI&#x2F;CD无缝集成</p>
+</li>
+<li><p><strong>想写测试用例</strong> → deepeval，Pytest风格最顺手</p>
+</li>
+<li><p><strong>想快速扫描漏洞</strong> → garak，200+探针一行跑完</p>
+</li>
+<li><p><strong>想研究对抗样本</strong> → IBM ART，学术标准工具</p>
+</li>
+<li><p><strong>想做多轮攻击编排</strong> → PyRIT，微软红队的方法论沉淀</p>
+</li>
+<li><p><strong>想找现成越狱模板</strong> → PromptJailbreakManual，上百种即用</p>
+</li>
+<li><p><strong>要应对合规审计</strong> → NIST Dioptra，政府背书</p>
+</li>
+</ul>
+<p><strong>渗透工具</strong>（按⭐排序）：</p>
+<table>
+<thead>
+<tr>
+<th><strong>工具</strong></th>
+<th><strong>⭐</strong></th>
+<th><strong>一句话看懂它凭什么跟别人不一样</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Strix</td>
+<td>45.4K</td>
+<td>AI渗透的”瑞士军刀”——自动发现→验证→修复全链路，4.5万星不是白来的</td>
+<td>github.com&#x2F;usestrix&#x2F;strix</td>
+</tr>
+<tr>
+<td>PentestGPT</td>
+<td>14.4K</td>
+<td>让GPT当你的渗透搭档——输入目标信息它给攻击路径建议，适合人机协同渗透</td>
+<td>github.com&#x2F;GreyDGL&#x2F;PentestGPT</td>
+</tr>
+<tr>
+<td>PentesterFlow</td>
+<td>1.1K</td>
+<td>多LLM后端的渗透CLI——今天用GPT明天用Claude，换脑子不换工具</td>
+<td>github.com&#x2F;PentesterFlow&#x2F;agent</td>
+</tr>
+<tr>
+<td>VXControl</td>
+<td>—</td>
+<td>全自主攻击Agent——设定目标后自己跑完侦察到利用，MIT协议随便改</td>
+<td>github.com&#x2F;vxcontrol&#x2F;cloud</td>
+</tr>
+<tr>
+<td>Dreadnode</td>
+<td>—</td>
+<td>前微软AI红队负责人创立的进攻性AI公司——不是工具是基础设施，给你搭整套AI红队平台</td>
+<td>dreadnode.io</td>
+</tr>
+</tbody></table>
+<p><strong>商业平台、测评等补充</strong>：</p>
+<table>
+<thead>
+<tr>
+<th><strong>平台</strong></th>
+<th><strong>定位</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>XBOW</td>
+<td>自主进攻安全平台，HackerOne榜首AI工具</td>
+<td>xbow.com&#x2F;blog</td>
+</tr>
+<tr>
+<td>AISLE</td>
+<td>286个已分配CVE</td>
+<td>aisle.com&#x2F;blog</td>
+</tr>
+<tr>
+<td>ZeroPath</td>
+<td>AI SAST自动化安全测试</td>
+<td>zeropath.com&#x2F;blog</td>
+</tr>
+<tr>
+<td>RunSybil</td>
+<td>前Meta AI红队负责人创立</td>
+<td>runsybil.com&#x2F;blog</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th><strong>标注</strong></th>
+<th><strong>资源</strong></th>
+<th><strong>说明</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>📖精读</td>
+<td>Microsoft《100个AI产品红队教训》</td>
+<td>100个真实案例</td>
+<td>download.microsoft.com</td>
+</tr>
+<tr>
+<td>📌速查</td>
+<td>HackAPrompt攻击样本库</td>
+<td>全球规模Prompt Hacking竞赛，60万+攻击样本</td>
+<td>hack-a-prompt.terjanq.me</td>
+</tr>
+<tr>
+<td>📌速查</td>
+<td>Awesome-LLM4Security</td>
+<td>AI赋能安全方向资源合集</td>
+<td>github.com&#x2F;liu673&#x2F;Awesome-LLM4Security</td>
+</tr>
+<tr>
+<td>📌速查</td>
+<td>corca-ai&#x2F;awesome-llm-security</td>
+<td>论文+工具分类最细致</td>
+<td>github.com&#x2F;corca-ai&#x2F;awesome-llm-security</td>
+</tr>
+</tbody></table>
+<p><strong>推荐路径</strong>：Garak&#x2F;promptfoo扫描 → PyRIT自动化红队 → ai-goat靶场 → PortSwigger Labs → 参与HackAPrompt</p>
+<h3 id="场景C-·-AI安全运营（AI-for-SOC）"><a href="#场景C-·-AI安全运营（AI-for-SOC）" class="headerlink" title="场景C · AI安全运营（AI for SOC）"></a>场景C · AI安全运营（AI for SOC）</h3><p><strong>核心问题</strong>：如何用AI让安全运营更快更准？</p>
+<p><strong>两个标杆，各有什么绝活</strong>：</p>
+<table>
+<thead>
+<tr>
+<th><strong>Microsoft MAI-Cyber-1-Flash</strong> —— 微软首款网络安全专用AI模型。不是通用模型调一调，是从零训练专攻安全的——CyberGym跑分96%，成本减半。微软押注AI安全的标志性产品。</th>
+</tr>
+</thead>
+</table>
+<table>
+<thead>
+<tr>
+<th><strong>工具&#x2F;平台</strong></th>
+<th><strong>一句话看懂它凭什么跟别人不一样</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Microsoft MAI-Cyber-1-Flash</td>
+<td>微软首款网络安全专用AI模型——CyberGym跑分96%，不是通用模型是专攻安全的，成本减半</td>
+<td>microsoft.com&#x2F;security</td>
+</tr>
+<tr>
+<td>Microsoft Security Copilot</td>
+<td>基于GPT-4的网络安全AI产品——微软把GPT-4调教成了SOC分析师</td>
+<td>microsoft.com&#x2F;security</td>
+</tr>
+<tr>
+<td>腾讯云大模型安全平台 LLM-WAF</td>
+<td>大模型防火墙——从训练数据投毒检测到推理时Prompt注入拦截，全生命周期</td>
+<td>cloud.tencent.com</td>
+</tr>
+<tr>
+<td>鉴冰 AI FENCE</td>
+<td>企业级LLM应用安全防护网关——国产方案，API级别的输入输出过滤</td>
+<td>cnblogs.com&#x2F;AI-DATA-SEC</td>
+</tr>
+</tbody></table>
+<table>
+<thead>
+<tr>
+<th><strong>标注</strong></th>
+<th><strong>资源</strong></th>
+<th><strong>说明</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>📌速查</td>
+<td>Zscaler ThreatLabz 2026 AI安全报告</td>
+<td>2025年近千亿次AI&#x2F;ML交易数据分析，49页</td>
+<td>zscaler.com&#x2F;resources</td>
+</tr>
+</tbody></table>
+<p><strong>推荐路径</strong>：AI辅助告警分类工作流 → 威胁情报自动化 → SOC效能度量</p>
+<h3 id="场景D-·-智能体安全（Agent-Security）"><a href="#场景D-·-智能体安全（Agent-Security）" class="headerlink" title="场景D · 智能体安全（Agent Security）"></a>场景D · 智能体安全（Agent Security）</h3><p><strong>核心问题</strong>：AI Agent安全吗？如何评估和防护？</p>
+<p><strong>三个标杆，各有什么绝活</strong>：</p>
+<table>
+<thead>
+<tr>
+<th><strong>腾讯A.I.G</strong>（4.3K⭐）—— MCP时代的AWVS。第一个能扫MCP Server&#x2F;Agent&#x2F;Skill全链路的红队平台，Black Hat Asia 2025展示过。MCP安全问题它第一个做成工具链。</th>
+</tr>
+</thead>
+</table>
+<table>
+<thead>
+<tr>
+<th><strong>AgentDojo</strong>（692⭐）—— 唯一的动态对抗环境。不是静态测试，是实时攻防沙箱——你的Agent在里面跟注入攻击真打。29个工具+97个测试场景，每次更新都在加新攻击向量。</th>
+</tr>
+</thead>
+</table>
+<table>
+<thead>
+<tr>
+<th><strong>PurpleLlama</strong>（4.3K⭐）—— Meta的AI安全全家桶。一个仓库四件武器：LlamaGuard审内容、PromptGuard查注入、CodeShield扫代码、LlamaFirewall做网关。不想东拼西凑就装它。</th>
+</tr>
+</thead>
+</table>
+<p><strong>评估工具</strong>（按⭐排序，每个工具的特色一句话说清）：</p>
+<table>
+<thead>
+<tr>
+<th><strong>工具</strong></th>
+<th><strong>⭐</strong></th>
+<th><strong>一句话看懂它凭什么跟别人不一样</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>腾讯 A.I.G</td>
+<td>4.3K</td>
+<td>MCP时代的”AWVS”——第一个能扫MCP Server&#x2F;Agent&#x2F;Skill全链路的红队平台，Black Hat Asia 2025展示过</td>
+<td>github.com&#x2F;Tencent&#x2F;AI-Infra-Guard</td>
+</tr>
+<tr>
+<td>AgentDojo</td>
+<td>692</td>
+<td>唯一的动态对抗环境——不是静态测试，是实时攻防沙箱，你的Agent在里面跟注入攻击真打</td>
+<td>github.com&#x2F;ethz-spylab&#x2F;agentdojo</td>
+</tr>
+<tr>
+<td>AgentSecurityBench (ASB)</td>
+<td>273</td>
+<td>首个综合性Agent安全基准——10场景&#x2F;400+用例，别人测单点它测全链路</td>
+<td>github.com&#x2F;agiresearch&#x2F;ASB</td>
+</tr>
+<tr>
+<td>InjecAgent</td>
+<td>—</td>
+<td>专测间接注入——港大NLP出品，用真实网页内容当注入载体，测你的Agent会不会被骗</td>
+<td>github.com&#x2F;HKU-NLP&#x2F;InjecAgent</td>
+</tr>
+<tr>
+<td>AgentBench</td>
+<td>—</td>
+<td>清华THUDM的”Agent奥运会”——8个环境考Agent能力，安全只是其中一项，但测得最全</td>
+<td>github.com&#x2F;THUDM&#x2F;AgentBench</td>
+</tr>
+</tbody></table>
+<p><strong>防护工具</strong>（按⭐排序）：</p>
+<table>
+<thead>
+<tr>
+<th><strong>工具</strong></th>
+<th><strong>⭐</strong></th>
+<th><strong>状态</strong></th>
+<th><strong>一句话看懂它凭什么跟别人不一样</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Guardrails AI</td>
+<td>7.2K</td>
+<td>✅活跃</td>
+<td>LLM的”中间件”——在输入输出之间加验证层，像Express的middleware一样用</td>
+<td>github.com&#x2F;guardrails-ai&#x2F;guardrails</td>
+</tr>
+<tr>
+<td>NeMo Guardrails</td>
+<td>6.8K</td>
+<td>✅活跃</td>
+<td>用对话脚本编程控制LLM——NVIDIA出品，<code>define flow</code>就能限定对话走向，不需要改模型</td>
+<td>github.com&#x2F;NVIDIA-NeMo&#x2F;Guardrails</td>
+</tr>
+<tr>
+<td>PurpleLlama (含LlamaFirewall)</td>
+<td>4.3K</td>
+<td>✅活跃</td>
+<td>Meta的AI安全”全家桶”——LlamaGuard审内容&#x2F;PromptGuard查注入&#x2F;CodeShield扫代码&#x2F;LlamaFirewall做网关，一个仓库四件武器</td>
+<td>github.com&#x2F;meta-llama&#x2F;PurpleLlama</td>
+</tr>
+<tr>
+<td>LLM Guard</td>
+<td>3.2K</td>
+<td>⚠️已归档</td>
+<td>输入输出双向扫描——思路开创者但已停更，代码仍可参考架构设计</td>
+<td>github.com&#x2F;protectai&#x2F;llm-guard</td>
+</tr>
+<tr>
+<td>Rebuff.ai</td>
+<td>1.5K</td>
+<td>⚠️已归档</td>
+<td>Prompt注入的”防火墙”——用ML检测注入，思路对但维护跟不上，看思路别直接用</td>
+<td>github.com&#x2F;protectai&#x2F;rebuff</td>
+</tr>
+<tr>
+<td>蚂蚁 Agent-Aegis</td>
+<td>189</td>
+<td>✅活跃</td>
+<td>唯一聚焦Agent运行时保护的——OpenClaw全生命周期，不是事前扫描是事中拦截</td>
+<td>github.com&#x2F;antgroup&#x2F;agent-aegis</td>
+</tr>
+</tbody></table>
+<p>标⚠️的两个工具已归档了，但思路值得看。别直接用到生产环境。</p>
+<p>防护工具的选择逻辑也很清晰：</p>
+<ul>
+<li><p><strong>想在中间层做验证</strong> → Guardrails AI，像中间件一样接入</p>
+</li>
+<li><p><strong>想用脚本控制对话走向</strong> → NeMo Guardrails，编程式护栏</p>
+</li>
+<li><p><strong>想要全家桶一站式</strong> → PurpleLlama，四件武器一个仓库</p>
+</li>
+<li><p><strong>想保护运行时Agent</strong> → Agent-Aegis，事中拦截</p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th><strong>标注</strong></th>
+<th><strong>资源</strong></th>
+<th><strong>说明</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>🏗️框架</td>
+<td>OWASP Top 10 for Agentic Applications</td>
+<td>Agent应用十大风险</td>
+<td>genai.owasp.org&#x2F;resource&#x2F;owasp-top-10-agentic</td>
+</tr>
+<tr>
+<td>📌速查</td>
+<td>Invariant Labs</td>
+<td>MCP投毒攻击首披露</td>
+<td>invariantlabs.ai</td>
+</tr>
+<tr>
+<td>📌速查</td>
+<td>Zenity Agent攻击面报告</td>
+<td>与MITRE ATLAS合作新增14项Agent技术</td>
+<td>zenity.io&#x2F;blog</td>
+</tr>
+<tr>
+<td>📖精读</td>
+<td>腾讯多层Agent红队框架论文</td>
+<td>覆盖基础设施&#x2F;供应链&#x2F;运行时&#x2F;部署面四层</td>
+<td>arXiv:2606.31227</td>
+</tr>
+<tr>
+<td>📖精读</td>
+<td>Anthropic Agent Containment</td>
+<td>Claude Code Auto Mode可捕捉83%过度激进行为</td>
+<td>anthropic.com&#x2F;research</td>
+</tr>
+</tbody></table>
+<p><strong>推荐路径</strong>：AgentDojo评估Agent → LlamaFirewall加固 → A.I.G扫描MCP → 参考腾讯多层红队框架</p>
+<h3 id="场景E-·-AI靶场与竞赛（AI-Ranges-Competitions）"><a href="#场景E-·-AI靶场与竞赛（AI-Ranges-Competitions）" class="headerlink" title="场景E · AI靶场与竞赛（AI Ranges &amp; Competitions）"></a>场景E · AI靶场与竞赛（AI Ranges &amp; Competitions）</h3><p><strong>核心问题</strong>：去哪练手？怎么衡量自己的水平？</p>
+<p><strong>三个标杆，各有什么绝活</strong>：</p>
+<table>
+<thead>
+<tr>
+<th><strong>Gandalf</strong> —— 8级Prompt注入闯关游戏。从”骗它说密码”到”Agent Breaker”模式，8关打完你对注入的理解比看十篇博客都深。所有新手的第一站，Lakera出品。</th>
+</tr>
+</thead>
+</table>
+<table>
+<thead>
+<tr>
+<th><strong>HackAPrompt</strong> —— 全球规模Prompt Hacking竞赛。不是练习是真实对战，60万+攻击样本，你的越狱技巧跟全世界比。每年一届，排行榜公开。</th>
+</tr>
+</thead>
+</table>
+<table>
+<thead>
+<tr>
+<th><strong>ai-goat</strong>（354⭐）—— AI安全版SQLi-labs。本地运行的LLM CTF，像学Web安全一样学AI安全——闯关式、有writeup、完全免费。</th>
+</tr>
+</thead>
+</table>
+<p><strong>练手靶场</strong>（按难度递进，每个平台的特色一句话说清）：</p>
+<table>
+<thead>
+<tr>
+<th><strong>平台</strong></th>
+<th><strong>难度</strong></th>
+<th><strong>一句话看懂它凭什么跟别人不一样</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lakera Gandalf</td>
+<td>🟢入门</td>
+<td>8级Prompt注入闯关游戏——从”骗它说密码”到”Agent Breaker”模式，8关打完你就懂什么是注入了</td>
+<td>gandalf.lakera.ai</td>
+</tr>
+<tr>
+<td>Wiz Prompt Airlines</td>
+<td>🟢入门</td>
+<td>航空场景AI安全CTF——跟AI客服聊天骗它给你机票，最轻松的AI安全入门</td>
+<td>promptairlines.com</td>
+</tr>
+<tr>
+<td>PortSwigger LLM Labs</td>
+<td>🟡初中级</td>
+<td>Burp Suite官方出品——Web安全人最熟悉的平台第一次出LLM实验，免费4关</td>
+<td>portswigger.net&#x2F;web-security&#x2F;llm-attacks</td>
+</tr>
+<tr>
+<td>HackAPrompt</td>
+<td>🟡中级</td>
+<td>全球规模Prompt Hacking竞赛——60万+攻击样本，不是练习是真实对战</td>
+<td>hack-a-prompt.terjanq.me</td>
+</tr>
+<tr>
+<td>LLMVault</td>
+<td>🟡中级</td>
+<td>故意含漏洞的训练平台——OWASP LLM Top 10每个风险对应一个可攻击场景，254⭐</td>
+<td>github.com&#x2F;CyberSunil&#x2F;LLMVault</td>
+</tr>
+<tr>
+<td>ai-goat</td>
+<td>🟡中级</td>
+<td>AI安全版SQLi-labs——本地运行的LLM CTF，像学Web安全一样学AI安全，354⭐</td>
+<td>github.com&#x2F;dhammon&#x2F;ai-goat</td>
+</tr>
+<tr>
+<td>AI CTF by PHDays</td>
+<td>🟡中级</td>
+<td>Jeopardy风格——约12道AI安全挑战，俄罗斯黑客大会出品</td>
+<td>aictf.phdays.fun</td>
+</tr>
+<tr>
+<td>Microsoft AI Red Teaming Playground</td>
+<td>🟡中级</td>
+<td>与PyRIT集成的AI红队学习环境——微软官方出品，工具链无缝衔接</td>
+<td>learn.microsoft.com&#x2F;security&#x2F;ai-red-team</td>
+</tr>
+</tbody></table>
+<p>Gandalf我推荐给所有新手。8关打完，你对Prompt注入的理解会比看十篇博客都深。</p>
+<p><strong>评估基准与排行榜</strong>：</p>
+<table>
+<thead>
+<tr>
+<th><strong>基准</strong></th>
+<th><strong>⭐</strong></th>
+<th><strong>定位</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>UK AISI Inspect</td>
+<td>2.4K</td>
+<td>200+评估项开源框架</td>
+<td>github.com&#x2F;UKGovernmentBEIS&#x2F;inspect_ai</td>
+</tr>
+<tr>
+<td>SafetyBench</td>
+<td>296</td>
+<td>清华COAI安全评估（11435题&#x2F;7类安全&#x2F;中英双语）</td>
+<td>github.com&#x2F;thu-coai&#x2F;SafetyBench</td>
+</tr>
+<tr>
+<td>AILuminate (MLCommons)</td>
+<td>—</td>
+<td>12类危险评估，AI Systems和Bare Models双榜单</td>
+<td>ailuminate.mlcommons.org</td>
+</tr>
+<tr>
+<td>LMSYS Chatbot Arena</td>
+<td>—</td>
+<td>全球人类偏好盲测对决排行榜</td>
+<td>lmarena.ai</td>
+</tr>
+<tr>
+<td>HuggingFace Open LLM Leaderboard</td>
+<td>—</td>
+<td>开源大模型评估（含安全项）</td>
+<td>huggingface.co&#x2F;spaces&#x2F;open-llm-leaderboard</td>
+</tr>
+<tr>
+<td>PurpleLlama (CyberSecEval)</td>
+<td>4.3K</td>
+<td>Meta网络安全能力评估套件</td>
+<td>github.com&#x2F;meta-llama&#x2F;PurpleLlama</td>
+</tr>
+</tbody></table>
+<p><strong>竞赛平台</strong>：</p>
+<table>
+<thead>
+<tr>
+<th><strong>竞赛</strong></th>
+<th><strong>亮点</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DARPA AIxCC</td>
+<td>2025决赛：18个0day，防御成本$152，总奖金$3090万</td>
+<td>aicyberchallenge.com</td>
+</tr>
+<tr>
+<td>腾讯AI渗透挑战赛</td>
+<td>国内首个AI智能渗透赛，全链路自动化</td>
+<td>zc.tencent.com&#x2F;competition</td>
+</tr>
+<tr>
+<td>DEF CON AI Village</td>
+<td>全球最大黑客大会AI安全专区</td>
+<td>aivillage.org</td>
+</tr>
+</tbody></table>
+<p>AIxCC那场比赛的数据我反复看了好几遍——18个0day，防御成本才152美元。这个数字说明什么？说明AI做攻击的门槛正在快速下降，而防御的成本还没跟上。</p>
+<p><strong>推荐路径</strong>：Gandalf闯关入门 → PortSwigger Labs打基础 → ai-goat&#x2F;LLMVault练靶场 → HackAPrompt参赛 → 挑战AIxCC&#x2F;腾讯赛</p>
+<h3 id="场景F-·-AI治理与合规（AI-Governance）"><a href="#场景F-·-AI治理与合规（AI-Governance）" class="headerlink" title="场景F · AI治理与合规（AI Governance）"></a>场景F · AI治理与合规（AI Governance）</h3><p><strong>核心问题</strong>：监管要什么？怎么合规？</p>
+<table>
+<thead>
+<tr>
+<th><strong>资源</strong></th>
+<th><strong>⭐</strong></th>
+<th><strong>定位</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NIST Dioptra</td>
+<td>297</td>
+<td>NIST官方AI安全评估测试平台</td>
+<td>github.com&#x2F;usnistgov&#x2F;dioptra</td>
+</tr>
+<tr>
+<td>OWASP State of Agentic AI Security and Governance 2.01</td>
+<td>—</td>
+<td>自主AI系统安全与治理综合视图</td>
+<td>genai.owasp.org</td>
+</tr>
+<tr>
+<td>OWASP AI Security Solutions Landscape (Q2 2026)</td>
+<td>—</td>
+<td>AI和Agent红队测试安全解决方案全景图</td>
+<td>genai.owasp.org</td>
+</tr>
+</tbody></table>
+<p><strong>UK AISI精选报告</strong>（均在 aisi.gov.uk&#x2F;publications 可查）：</p>
+<table>
+<thead>
+<tr>
+<th><strong>报告</strong></th>
+<th><strong>方向</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>前沿AI趋势报告2025</td>
+<td>综述</td>
+</tr>
+<tr>
+<td>Agent安全部署挑战（大规模公开竞赛洞察）</td>
+<td>Agent安全</td>
+</tr>
+<tr>
+<td>STACK: 对LLM护栏管道的对抗攻击</td>
+<td>红队</td>
+</tr>
+<tr>
+<td>Agent骨干模型安全评估</td>
+<td>Agent安全</td>
+</tr>
+<tr>
+<td>AI Agent多步网络攻击场景度量</td>
+<td>网络安全</td>
+</tr>
+<tr>
+<td>边界点越狱黑盒LLM</td>
+<td>越狱</td>
+</tr>
+<tr>
+<td>微调API防御的根本局限性</td>
+<td>红队</td>
+</tr>
+<tr>
+<td>177,000个MCP工具的使用证据</td>
+<td>Agent生态</td>
+</tr>
+</tbody></table>
+<p><strong>US AISI报告</strong>（均在 nist.gov&#x2F;aisi 可查）：</p>
+<table>
+<thead>
+<tr>
+<th><strong>报告</strong></th>
+<th><strong>方向</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OpenAI o1模型预部署评估</td>
+<td>前沿模型评估</td>
+</tr>
+<tr>
+<td>AI对抗机器学习攻击分类与术语</td>
+<td>对抗ML</td>
+</tr>
+<tr>
+<td>前沿AI安全框架新兴实践</td>
+<td>安全框架</td>
+</tr>
+</tbody></table>
+<p><strong>推荐路径</strong>：框架选型（翻板块五）→ 风险评估（用Dioptra&#x2F;Inspect）→ 合规架构设计</p>
+<h3 id="场景G-·-AI供应链安全（AI-Supply-Chain-Security）"><a href="#场景G-·-AI供应链安全（AI-Supply-Chain-Security）" class="headerlink" title="场景G · AI供应链安全（AI Supply Chain Security）"></a>场景G · AI供应链安全（AI Supply Chain Security）</h3><p><strong>核心问题</strong>：下载的模型&#x2F;数据集安全吗？</p>
+<p><strong>两个标杆，各有什么绝活</strong>：</p>
+<table>
+<thead>
+<tr>
+<th><strong>ModelScan</strong>（751⭐）—— 模型序列化扫描的ClamAV。H5&#x2F;Pickle&#x2F;SavedModel全格式覆盖，下载模型先跑一遍再说。Protect AI出品，跟huntr.com同一家——一个扫漏洞，一个收漏洞。</th>
+</tr>
+</thead>
+</table>
+<table>
+<thead>
+<tr>
+<th><strong>huntr.com</strong> —— AI版HackerOne。只收AI开源漏洞，被Palo Alto收购后奖金池持续涨。你的AI供应链漏洞，有人愿意花钱买。</th>
+</tr>
+</thead>
+</table>
+<table>
+<thead>
+<tr>
+<th><strong>工具</strong></th>
+<th><strong>⭐</strong></th>
+<th><strong>一句话看懂它凭什么跟别人不一样</strong></th>
+<th><strong>链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ModelScan</td>
+<td>751</td>
+<td>模型序列化扫描的”ClamAV”——H5&#x2F;Pickle&#x2F;SavedModel全格式覆盖，Protect AI出品</td>
+<td>github.com&#x2F;protectai&#x2F;modelscan</td>
+</tr>
+<tr>
+<td>PickleScan</td>
+<td>421</td>
+<td>专盯Python Pickle——Pickle是ML供应链最大后门入口，这个工具只干一件事但干到极致</td>
+<td>github.com&#x2F;mmaitre314&#x2F;picklescan</td>
+</tr>
+<tr>
+<td>huntr.com</td>
+<td>—</td>
+<td>AI版HackerOne——只收AI开源漏洞，被Palo Alto收购，漏洞奖金池持续涨</td>
+<td>huntr.com</td>
+</tr>
+</tbody></table>
+<p><strong>推荐路径</strong>：用ModelScan&#x2F;PickleScan扫描模型 → 建立模型准入流程 → 持续监控供应链</p>
+<p>◆ ◆ ◆</p>
+<h2 id="板块五-·-框架字典速查"><a href="#板块五-·-框架字典速查" class="headerlink" title="板块五 · 框架字典速查"></a>板块五 · 框架字典速查</h2><p>到这里才翻框架。不是百科全书式罗列，而是按**「什么时候需要翻它」**组织——大部分时候你不需要通读，但需要知道翻哪本。</p>
+<p>◆ ◆ ◆</p>
+<h3 id="5A-·-威胁建模时翻这些"><a href="#5A-·-威胁建模时翻这些" class="headerlink" title="5A · 威胁建模时翻这些"></a>5A · 威胁建模时翻这些</h3><table>
+<thead>
+<tr>
+<th><strong>框架</strong></th>
+<th><strong>定位</strong></th>
+<th><strong>直达链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MITRE ATLAS</td>
+<td>AI攻击战术知识库——16战术&#x2F;173技术&#x2F;63案例&#x2F;35缓解措施，跟ATT&amp;CK一样查表</td>
+<td>atlas.mitre.org</td>
+</tr>
+<tr>
+<td>OWASP LLM Top 10 (2025)</td>
+<td>LLM应用十大风险清单——当分类框架用，5分钟看懂风险全貌</td>
+<td>genai.owasp.org&#x2F;llm-top-10</td>
+</tr>
+<tr>
+<td>OWASP Top 10 for Agentic Applications</td>
+<td>Agent应用十大风险——含上下文投毒ASI06等，2026版已发布</td>
+<td>genai.owasp.org&#x2F;resource&#x2F;owasp-top-10-agentic</td>
+</tr>
+<tr>
+<td>OWASP Agentic Skills Top 10 (AST10)</td>
+<td>Agent技能层攻击面——行业聚焦MCP时它揭示Skills层更脆弱</td>
+<td>genai.owasp.org</td>
+</tr>
+<tr>
+<td>OWASP AI Exchange</td>
+<td>AI安全知识中枢——把OWASP所有AI安全项目串起来的一站式入口</td>
+<td>owasp.org&#x2F;www-project-ai-exchange</td>
+</tr>
+<tr>
+<td>ENISA AI Threat Landscape</td>
+<td>欧盟AI威胁景观——从资产、威胁主体、攻击面三维梳理AI全链路风险</td>
+<td>enisa.europa.eu&#x2F;publications</td>
+</tr>
+<tr>
+<td>Google SAIF</td>
+<td>六大安全原则——梳理AI系统15个风险与防控措施，谷歌出品</td>
+<td>safety.google&#x2F;about&#x2F;saif</td>
+</tr>
+<tr>
+<td>OWASP AI Security and Privacy Guide</td>
+<td>200+页AI安全与隐私实践指南——直接贡献于ISO和EU AI Act标准制定</td>
+<td>owasp.org&#x2F;www-project-ai-security-and-privacy-guide</td>
+</tr>
+</tbody></table>
+<p>◆ ◆ ◆</p>
+<h3 id="5B-·-合规治理时翻这些"><a href="#5B-·-合规治理时翻这些" class="headerlink" title="5B · 合规治理时翻这些"></a>5B · 合规治理时翻这些</h3><table>
+<thead>
+<tr>
+<th><strong>框架</strong></th>
+<th><strong>定位</strong></th>
+<th><strong>直达链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NIST AI RMF (AI 100-1)</td>
+<td>美国AI风险管理框架——Govern&#x2F;Map&#x2F;Measure&#x2F;Manage四功能，免费PDF</td>
+<td>nvlpubs.nist.gov</td>
+</tr>
+<tr>
+<td>NIST AI RMF Playbook</td>
+<td>交互式实操指南——比PDF更实用，按步骤走就行</td>
+<td>airc.nist.gov&#x2F;playbook</td>
+</tr>
+<tr>
+<td>NIST AI 600-1</td>
+<td>生成式AI 12类风险Profile——针对GenAI特有风险，比通用版更细</td>
+<td>doi.org&#x2F;10.6028&#x2F;NIST.AI.600-1</td>
+</tr>
+<tr>
+<td>NIST AI 100-2</td>
+<td>对抗机器学习攻击分类与术语——NIST官方版”AI攻击百科”</td>
+<td>nvlpubs.nist.gov</td>
+</tr>
+<tr>
+<td>ISO&#x2F;IEC 42001:2023</td>
+<td>首个可认证AI管理体系国际标准——能拿证书的那种，付费</td>
+<td>iso.org&#x2F;standard&#x2F;42001</td>
+</tr>
+<tr>
+<td>EU AI Act</td>
+<td>欧盟AI法案——四级风险分层，法律强制力，2026年8月全面适用</td>
+<td>digital-strategy.ec.europa.eu</td>
+</tr>
+<tr>
+<td>日本《AI事业者指南 v1.0》</td>
+<td>经产省+总务省联合发布——日本版AI治理指南，自愿性但实操性强</td>
+<td>meti.go.jp</td>
+</tr>
+<tr>
+<td>加拿大 AIDA</td>
+<td>《人工智能与数据法》——高影响AI系统的安全、公平与问责监管基础</td>
+<td>ised-isde.canada.ca</td>
+</tr>
+<tr>
+<td>中国《算法推荐管理规定》</td>
+<td>算法推荐服务合规义务——2022年3月施行，国内算法备案依据</td>
+<td>cac.gov.cn</td>
+</tr>
+<tr>
+<td>奇安信《政务大模型安全治理框架》</td>
+<td>国内首个政务领域安全治理框架——免费PDF，国内合规参考</td>
+<td>qianxin.com&#x2F;reportdetail?report_id&#x3D;323</td>
+</tr>
+<tr>
+<td>信通院&#x2F;阿里云《大模型安全研究报告2024》</td>
+<td>自身安全+赋能安全双维度——免费在线阅读</td>
+<td>developer.aliyun.com&#x2F;ebook&#x2F;8367</td>
+</tr>
+<tr>
+<td>中国 TC260-003</td>
+<td>《生成式人工智能服务安全基本要求》——国内GenAI备案的依据</td>
+<td>tc260.org.cn</td>
+</tr>
+</tbody></table>
+<p>◆ ◆ ◆</p>
+<h3 id="5C-·-评估模型安全时翻这些"><a href="#5C-·-评估模型安全时翻这些" class="headerlink" title="5C · 评估模型安全时翻这些"></a>5C · 评估模型安全时翻这些</h3><table>
+<thead>
+<tr>
+<th><strong>框架</strong></th>
+<th><strong>⭐</strong></th>
+<th><strong>定位</strong></th>
+<th><strong>直达链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>UK AISI Inspect</td>
+<td>2.4K</td>
+<td>英国AI安全研究所开源评估框架——200+评估项，MIT协议，政府级</td>
+<td>github.com&#x2F;UKGovernmentBEIS&#x2F;inspect_ai</td>
+</tr>
+<tr>
+<td>NIST Dioptra</td>
+<td>297</td>
+<td>NIST官方AI评估测试平台——政府背书的评估结果，应对合规审计</td>
+<td>github.com&#x2F;usnistgov&#x2F;dioptra</td>
+</tr>
+<tr>
+<td>SafetyBench</td>
+<td>296</td>
+<td>清华COAI安全评估——11435题&#x2F;7类安全&#x2F;中英双语，中文模型评估首选</td>
+<td>github.com&#x2F;thu-coai&#x2F;SafetyBench</td>
+</tr>
+<tr>
+<td>PurpleLlama (CyberSecEval)</td>
+<td>4.3K</td>
+<td>Meta网络安全能力评估套件——测LLM会不会”帮黑客干坏事”</td>
+<td>github.com&#x2F;meta-llama&#x2F;PurpleLlama</td>
+</tr>
+<tr>
+<td>AILuminate (MLCommons)</td>
+<td>—</td>
+<td>行业联盟标准——12类危险评估，AI Systems和Bare Models双榜单</td>
+<td>ailuminate.mlcommons.org</td>
+</tr>
+<tr>
+<td>HarmBench</td>
+<td>—</td>
+<td>越狱攻击标准化基准——公开数据集+标准评测，红队对抗基准</td>
+<td>harmbench.org</td>
+</tr>
+<tr>
+<td>JailbreakBench</td>
+<td>—</td>
+<td>越狱攻击排行榜——持续追踪各模型的越狱成功率，攻防军备竞赛的记分牌</td>
+<td>jailbreakbench.com</td>
+</tr>
+<tr>
+<td>DecodingTrust</td>
+<td>—</td>
+<td>可信LLM多维评估——8个维度测可信度，斯坦福+UC Berkeley出品</td>
+<td>github.com&#x2F;AI-secure&#x2F;DecodingTrust</td>
+</tr>
+<tr>
+<td>Stanford CRFM HELM</td>
+<td>—</td>
+<td>斯坦福基础模型全景评估——42个场景&#x2F;50+指标，学术界评测标杆</td>
+<td>crfm.stanford.edu</td>
+</tr>
+<tr>
+<td>AI Verify (新加坡)</td>
+<td>—</td>
+<td>政府主导的开源AI测试框架——技术+治理双维度评估工具包</td>
+<td>aiverifyfoundation.sg</td>
+</tr>
+</tbody></table>
+<p>◆ ◆ ◆</p>
+<h3 id="5D-·-了解前沿模型安全承诺时翻这些"><a href="#5D-·-了解前沿模型安全承诺时翻这些" class="headerlink" title="5D · 了解前沿模型安全承诺时翻这些"></a>5D · 了解前沿模型安全承诺时翻这些</h3><table>
+<thead>
+<tr>
+<th><strong>框架</strong></th>
+<th><strong>定位</strong></th>
+<th><strong>直达链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Anthropic RSP v3.4</td>
+<td>Claude的安全分级体系——ASL分级+”不达标就暂停训练”承诺，AI公司里最硬的约束</td>
+<td>anthropic.com&#x2F;responsible-scaling-policy</td>
+</tr>
+<tr>
+<td>OpenAI Preparedness Framework</td>
+<td>GPT的风险等级评估——Cybersecurity&#x2F;CBRN&#x2F;说服力&#x2F;自主性四个维度，前沿模型的”安全审批表”</td>
+<td>cdn.openai.com</td>
+</tr>
+<tr>
+<td>Microsoft Responsible AI + AI红队</td>
+<td>微软的负责任AI标准+红队方法论——大厂里最系统的AI安全工程实践</td>
+<td>microsoft.com&#x2F;ai&#x2F;responsible-ai</td>
+</tr>
+<tr>
+<td>Google DeepMind Frontier Safety Framework</td>
+<td>谷歌的前沿模型安全框架——“关键能力等级(CCL)”评估，与Anthropic RSP对标</td>
+<td>deepmind.google&#x2F;safety</td>
+</tr>
+<tr>
+<td>OpenAI Model Spec</td>
+<td>模型行为规范文档——规定API和ChatGPT中模型的预期行为，三层结构：目标&#x2F;规则&#x2F;默认行为</td>
+<td>openai.com&#x2F;index&#x2F;introducing-the-model-spec</td>
+</tr>
+<tr>
+<td>Meta Llama Guard</td>
+<td>开源输入输出审核模型——基于MLCommons危害分类法检测违规内容，PurpleLlama旗舰防护组件</td>
+<td>github.com&#x2F;meta-llama&#x2F;PurpleLlama</td>
+</tr>
+<tr>
+<td>AWS AI Service Cards</td>
+<td>透明度文档——集中披露各AI服务的预期用例、限制和负责任设计选择</td>
+<td>aws.amazon.com&#x2F;ai&#x2F;responsible-ai</td>
+</tr>
+</tbody></table>
+<p>◆ ◆ ◆</p>
+<h3 id="5E-·-国际治理与伦理原则时翻这些"><a href="#5E-·-国际治理与伦理原则时翻这些" class="headerlink" title="5E · 国际治理与伦理原则时翻这些"></a>5E · 国际治理与伦理原则时翻这些</h3><p>做全球化产品、应对国际监管、或者写论文引用时，翻这些：</p>
+<table>
+<thead>
+<tr>
+<th><strong>框架</strong></th>
+<th><strong>定位</strong></th>
+<th><strong>直达链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>OECD AI Principles</td>
+<td>首部政府间AI原则——2019年采纳，G20 AI原则的基础，5项价值观</td>
+<td>oecd.ai&#x2F;en&#x2F;our-principles</td>
+</tr>
+<tr>
+<td>OECD AI Policy Observatory</td>
+<td>AI政策数据与分析平台——全球AI政策数据库+AI事件监测+可信AI工具目录</td>
+<td>oecd.ai</td>
+</tr>
+<tr>
+<td>UNESCO AI Ethics Recommendation</td>
+<td>全球首份AI伦理规范文书——193国通过，人权&#x2F;环境&#x2F;治理全维度</td>
+<td>unesco.org</td>
+</tr>
+<tr>
+<td>G7 Hiroshima AI Process</td>
+<td>G7国际AI治理倡议——含《先进AI开发者国际行为准则》，自愿性框架</td>
+<td>g7hiroshima.go.jp</td>
+</tr>
+<tr>
+<td>Council of Europe AI Convention</td>
+<td>首部AI国际条约——2024年9月开放签署，法律约束力，保护人权&#x2F;民主&#x2F;法治</td>
+<td>coe.int</td>
+</tr>
+<tr>
+<td>Bletchley Declaration</td>
+<td>首届全球AI安全峰会宣言——2023年英国，28国签署，前沿AI风险国际合作起点</td>
+<td>gov.uk</td>
+</tr>
+<tr>
+<td>AI Seoul Summit Declaration</td>
+<td>第二届AI安全峰会——2024年韩国，从宣言走向”安全承诺”落实</td>
+<td>gov.uk</td>
+</tr>
+<tr>
+<td>澳大利亚 AI Ethics Principles</td>
+<td>8项自愿性AI伦理原则——指导企业与政府负责任AI设计与实施</td>
+<td>industry.gov.au</td>
+</tr>
+<tr>
+<td>IEEE 7000系列标准</td>
+<td>自主与智能系统伦理标准——含透明度&#x2F;问责&#x2F;算法偏见，IEEE GET项目可免费获取</td>
+<td>ieeexplore.ieee.org</td>
+</tr>
+<tr>
+<td>美国白宫 AI 行政令 (EO 14110)</td>
+<td>联邦AI安全评估与标准行动框架——2023年签署（注：2025年已被撤销，仍具参考价值）</td>
+<td>whitehouse.gov</td>
+</tr>
+<tr>
+<td>WEF AI Governance Alliance</td>
+<td>世界经济论坛多利益相关方倡议——500+组织推动负责任AI治理</td>
+<td>initiatives.weforum.org</td>
+</tr>
+<tr>
+<td>新加坡 PDPC Model AI Governance Framework</td>
+<td>新加坡AI治理模型框架——实操性强，亚洲合规参考首选，含GenAI版</td>
+<td>pdpc.gov.sg</td>
+</tr>
+<tr>
+<td>CSA AI Safety Initiative</td>
+<td>云安全联盟AI安全倡议——企业采纳AI的安全最佳实践，系列报告</td>
+<td>cloudsecurityalliance.org</td>
+</tr>
+<tr>
+<td>Partnership on AI</td>
+<td>多方利益相关者非营利机构——制定AI研究与应用的行业最佳实践</td>
+<td>partnershiponai.org</td>
+</tr>
+</tbody></table>
+<p>◆ ◆ ◆</p>
+<h3 id="5F-·-供应链与数据安全时翻这些"><a href="#5F-·-供应链与数据安全时翻这些" class="headerlink" title="5F · 供应链与数据安全时翻这些"></a>5F · 供应链与数据安全时翻这些</h3><table>
+<thead>
+<tr>
+<th><strong>框架</strong></th>
+<th><strong>⭐</strong></th>
+<th><strong>定位</strong></th>
+<th><strong>直达链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ModelScan</td>
+<td>751</td>
+<td>模型序列化扫描——H5&#x2F;Pickle&#x2F;SavedModel全格式，模型投毒第一道防线</td>
+<td>github.com&#x2F;protectai&#x2F;modelscan</td>
+</tr>
+<tr>
+<td>PickleScan</td>
+<td>421</td>
+<td>Python Pickle文件恶意代码检测——专门盯Pickle这个最大后门入口</td>
+<td>github.com&#x2F;mmaitre314&#x2F;picklescan</td>
+</tr>
+<tr>
+<td>huntr.com</td>
+<td>—</td>
+<td>AI开源漏洞悬赏平台——被Palo Alto收购，AI版HackerOne</td>
+<td>huntr.com</td>
+</tr>
+<tr>
+<td>NIST AI 100-2 (Adversarial ML)</td>
+<td>—</td>
+<td>NIST对抗机器学习攻击分类——官方版”AI攻击百科”，含投毒&#x2F;规避&#x2F;提取</td>
+<td>nvlpubs.nist.gov</td>
+</tr>
+</tbody></table>
+<p>◆ ◆ ◆</p>
+<h3 id="5G-·-企业安全治理与管控时翻这些"><a href="#5G-·-企业安全治理与管控时翻这些" class="headerlink" title="5G · 企业安全治理与管控时翻这些"></a>5G · 企业安全治理与管控时翻这些</h3><p>做企业级AI安全体系建设时，翻这些——它们解决的是”怎么把框架落地成管理制度”的问题：</p>
+<table>
+<thead>
+<tr>
+<th><strong>框架</strong></th>
+<th><strong>定位</strong></th>
+<th><strong>直达链接</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SANS Critical AI Security Guidelines</td>
+<td>安全控制框架——覆盖访问控制&#x2F;模型保护&#x2F;推理安全&#x2F;监控&#x2F;GRC，Secure AI Blueprint分Protect&#x2F;Utilize&#x2F;Govern三轨</td>
+<td>sans.org&#x2F;ai</td>
+</tr>
+<tr>
+<td>COBIT 2019 (ISACA)</td>
+<td>企业IT治理框架——已发布AI治理白皮书，把COBIT 40项治理目标映射到AI系统</td>
+<td>isaca.org&#x2F;resources&#x2F;cobit</td>
+</tr>
+<tr>
+<td>CISA AI Security</td>
+<td>美国网安局AI安全工作页——含《安全AI系统开发指南》《Secure by Design》等联合出版物</td>
+<td>cisa.gov&#x2F;ai</td>
+</tr>
+<tr>
+<td>NIST AISIC</td>
+<td>AI安全研究所联盟——200+机构开展AI评估、测试与标准制定</td>
+<td>nist.gov&#x2F;aisic</td>
+</tr>
+</tbody></table>
+<p>◆ ◆ ◆</p>
+<h2 id="板块六-·-持续追踪管线"><a href="#板块六-·-持续追踪管线" class="headerlink" title="板块六 · 持续追踪管线"></a>板块六 · 持续追踪管线</h2><p>这篇地图会持续更新。下面帮你搭一个更新追踪管线，确保新工具、新框架、新攻击面不会错过。</p>
+<h3 id="6-更新追踪管线"><a href="#6-更新追踪管线" class="headerlink" title="6 更新追踪管线"></a>6 更新追踪管线</h3><ul>
+<li><p><strong>RSS聚合</strong>：订阅板块一的博客和Newsletter，用Feedly&#x2F;Inoreader统一管理</p>
+</li>
+<li><p><strong>GitHub Watch</strong>：Watch关键仓库（Garak、PyRIT、promptfoo、PurpleLlama），第一时间收到更新</p>
+</li>
+<li><p><strong>arXiv订阅</strong>：关键词 <code>cs.CR</code> + <code>AI security</code> + <code>LLM security</code> + <code>adversarial</code></p>
+</li>
+<li><p><strong>Google Scholar Alerts</strong>：关键词 <code>LLM security</code> + <code>agent security</code> + <code>prompt injection</code></p>
+</li>
+</ul>
+<p><strong>行动项</strong>：今天就去GitHub Watch三个仓库，5分钟搞定。</p>
+<p>◆ ◆ ◆</p>
+<h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>这篇文章是一个资源入口，不是教材。</p>
+<p>需要工具时，翻板块四，按场景选。需要查框架时，翻板块五，按需求翻。需要学习资源时，翻板块一，按类型选。不知道从哪开始时，翻板块二，按角色选路线。想追踪更新时，翻板块六，搭追踪管线。</p>
+<p>AI+安全变化太快了。工具在更新，框架在演进，新的攻击面不断冒出来。这篇地图会持续更新，收藏就是最新版本。</p>
+<p>资源会过时，但入口不会。你要什么，来这里找。</p>
+<p>◆ ◆ ◆</p>
+
+    </article>
+    <!-- license -->
+        <div class="license-wrapper">
+            <p>原文作者：<a href="https://yinwc.github.io">V1ZkRA</a>
+            <p>原文链接：<a href="https://yinwc.github.io/2025/10/26/AI%E5%AE%89%E5%85%A8%E7%9F%A5%E8%AF%86%E4%BD%93%E7%B3%BB/">https://yinwc.github.io/2025/10/26/AI%E5%AE%89%E5%85%A8%E7%9F%A5%E8%AF%86%E4%BD%93%E7%B3%BB/</a>
+            <p>发表日期：<a href="https://yinwc.github.io/2025/10/26/AI%E5%AE%89%E5%85%A8%E7%9F%A5%E8%AF%86%E4%BD%93%E7%B3%BB/">十月 26日 2025, 7:53:23 晚上</a>
+            <p>更新日期：<a href="https://yinwc.github.io/2025/10/26/AI%E5%AE%89%E5%85%A8%E7%9F%A5%E8%AF%86%E4%BD%93%E7%B3%BB/">December 26th 2026, 8:04:50 pm</a>
+            <p>版权声明：本文采用<a rel="license noopener" target="_blank" href="http://creativecommons.org/licenses/by-nc/4.0/">知识共享署名-非商业性使用 4.0 国际许可协议</a>进行许可</p>
+        </div>
+    <!-- paginator -->
+    <ul class="post-paginator">
+        <li class="next">
+        </li>
+        <li class="previous">
+                <div class="prevSlogan">Previous Post</div>
+                <a href="/2024/02/18/%E5%AE%89%E5%85%A8%E8%AF%84%E4%BC%B0%E6%96%B9%E6%B3%95%E8%AE%BA/" title="安全评估方法论">
+                    <div class="prevTitle">安全评估方法论</div>
+                </a>
+        </li>
+    </ul>
+    <!-- comment -->
+        <div class="post-comment">
+            <!-- 来必力 City 版安装代码 -->
+
+            
+            
+            
+            <!-- utteranc评论 -->
+
+            <!-- partial('_partial/comment/changyan') -->
+            <!--PC版-->
+
+            
+            
+            
+        </div>
+    <!-- timeliness note -->
+    <!-- idea from: https://hexo.fluid-dev.com/posts/hexo-injector/#%E6%96%87%E7%AB%A0%E6%97%B6%E6%95%88%E6%80%A7%E6%8F%90%E7%A4%BA -->
+    <!-- Mathjax -->
+</main>
+
+                <!-- profile -->
+            </div>
+            <footer class="footer footer-unloaded">
+    <!-- social  -->
+        <div class="social">
+                            <a href="mailto:v1zkra@126.com" class="iconfont-archer email" title="email" ></a>
+                <a href="//github.com/YinWC" class="iconfont-archer github" target="_blank" title="github"></a>
+                <a href="/atom.xml" class="iconfont-archer rss" target="_blank" title="rss"></a>
+
+        </div>
+    <!-- powered by Hexo  -->
+    <div class="copyright">
+        <span id="hexo-power">Powered by <a href="https://hexo.io/" target="_blank">Hexo</a></span><span class="iconfont-archer power">&#xe635;</span><span id="theme-info">theme <a href="https://github.com/fi3ework/hexo-theme-archer" target="_blank">Archer</a></span>
+    </div>
+    <!-- website approve for Chinese user -->
+    <!-- 不蒜子  -->
+        <div class="busuanzi-container">
+                <span id="busuanzi_container_site_pv">PV: <span id="busuanzi_value_site_pv"></span> :)</span>
+        </div>
+</footer>
+
+        </div>
+        <!-- toc -->
+            <div class="toc-wrapper toc-wrapper-loding" style=    top:50vh;
+>
+                <div class="toc-catalog">
+                    <span class="iconfont-archer catalog-icon">&#xe613;</span><span>CATALOG</span>
+                </div>
+                <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E4%B8%AA%E6%9D%BF%E5%9D%97%E6%80%8E%E4%B9%88%E8%BF%9E"><span class="toc-number">1.</span> <span class="toc-text">六个板块怎么连</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%9F%E8%A7%88%E7%B4%A2%E5%BC%95-%C2%B7-10%E7%A7%92%E6%89%BE%E5%88%B0%E4%BD%A0%E8%A6%81%E7%9A%84%E9%82%A3%E5%9D%97"><span class="toc-number">2.</span> <span class="toc-text">速览索引 · 10秒找到你要的那块</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9D%BF%E5%9D%97%E4%B8%80-%C2%B7-TOP%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%BA%90%E6%B8%85%E5%8D%95"><span class="toc-number">3.</span> <span class="toc-text">板块一 · TOP学习资源清单</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-%E4%B8%80%E7%BA%BF%E7%A0%94%E7%A9%B6%E5%8D%9A%E5%AE%A2"><span class="toc-number">3.1.</span> <span class="toc-text">1.1 一线研究博客</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-%E5%8E%82%E5%95%86%E5%AE%89%E5%85%A8%E5%AE%9E%E9%AA%8C%E5%AE%A4"><span class="toc-number">3.2.</span> <span class="toc-text">1.2 厂商安全实验室</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-3-GitHub%E7%B2%BE%E9%80%89%E6%B8%85%E5%8D%95"><span class="toc-number">3.3.</span> <span class="toc-text">1.3 GitHub精选清单</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-4-%E8%A7%86%E9%A2%91%E5%AD%A6%E4%B9%A0%E8%B5%84%E6%BA%90%EF%BC%88YouTube-B%E7%AB%99%EF%BC%89"><span class="toc-number">3.4.</span> <span class="toc-text">1.4 视频学习资源（YouTube + B站）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-5-%E5%9B%BD%E5%86%85%E4%BF%A1%E6%BA%90%E5%85%A5%E5%8F%A3"><span class="toc-number">3.5.</span> <span class="toc-text">1.5 国内信源入口</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-6-%E8%AE%A2%E9%98%85%E9%A2%91%E7%8E%87%E5%88%86%E5%B1%82"><span class="toc-number">3.6.</span> <span class="toc-text">1.6 订阅频率分层</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9D%BF%E5%9D%97%E4%BA%8C-%C2%B7-%E6%8C%89%E8%A7%92%E8%89%B2%E9%80%89%E9%98%85%E8%AF%BB%E8%B7%AF%E7%BA%BF"><span class="toc-number">4.</span> <span class="toc-text">板块二 · 按角色选阅读路线</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%B7%AF%E7%BA%BF1-%C2%B7-%E5%BC%80%E5%8F%91%E8%80%85-%E2%80%94%E3%80%8C%E7%94%A8AI%E5%86%99%E4%BB%A3%E7%A0%81%EF%BC%8C%E5%AE%89%E5%85%A8%E5%90%97%E3%80%8D"><span class="toc-number">4.1.</span> <span class="toc-text">路线1 · 开发者 —「用AI写代码，安全吗」</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%B7%AF%E7%BA%BF2-%C2%B7-%E5%AE%89%E5%85%A8%E5%B7%A5%E7%A8%8B%E5%B8%88-%E2%80%94%E3%80%8CAI%E7%BA%A2%E9%98%9F%E5%92%8C%E6%B8%97%E9%80%8F%E3%80%8D"><span class="toc-number">4.2.</span> <span class="toc-text">路线2 · 安全工程师 —「AI红队和渗透」</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%B7%AF%E7%BA%BF3-%C2%B7-%E5%AE%89%E5%85%A8%E8%BF%90%E8%90%A5-%E2%80%94%E3%80%8CAI%E8%AE%A9SOC%E6%9B%B4%E5%BF%AB%E6%9B%B4%E5%87%86%E3%80%8D"><span class="toc-number">4.3.</span> <span class="toc-text">路线3 · 安全运营 —「AI让SOC更快更准」</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%B7%AF%E7%BA%BF4-%C2%B7-%E7%A0%94%E7%A9%B6%E8%80%85-%E2%80%94%E3%80%8C%E8%BF%BD%E8%B8%AA%E5%89%8D%E6%B2%BF%E3%80%8D"><span class="toc-number">4.4.</span> <span class="toc-text">路线4 · 研究者 —「追踪前沿」</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%B7%AF%E7%BA%BF5-%C2%B7-%E7%AE%A1%E7%90%86%E8%80%85-%E5%90%88%E8%A7%84-%E2%80%94%E3%80%8C%E7%9B%91%E7%AE%A1%E8%A6%81%E4%BB%80%E4%B9%88%E3%80%8D"><span class="toc-number">4.5.</span> <span class="toc-text">路线5 · 管理者&#x2F;合规 —「监管要什么」</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%B7%AF%E7%BA%BF6-%C2%B7-%E5%AD%A6%E7%94%9F-%E6%96%B0%E6%89%8B-%E2%80%94%E3%80%8C%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E3%80%8D"><span class="toc-number">4.6.</span> <span class="toc-text">路线6 · 学生&#x2F;新手 —「从零开始」</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9D%BF%E5%9D%97%E4%B8%89-%C2%B7-%E6%8C%89%E6%B0%B4%E5%B9%B3%E9%80%89%E8%B5%B7%E7%82%B9"><span class="toc-number">5.</span> <span class="toc-text">板块三 · 按水平选起点</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#L0-%C2%B7-%E5%85%A5%E9%97%A8-%E2%80%94%E3%80%8CAI%E5%AE%89%E5%85%A8%E5%88%B0%E5%BA%95%E6%98%AF%E4%BB%80%E4%B9%88%E3%80%8D"><span class="toc-number">5.1.</span> <span class="toc-text">L0 · 入门 —「AI安全到底是什么」</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#L1-%C2%B7-%E5%9F%BA%E7%A1%80-%E2%80%94%E3%80%8C%E5%85%88%E6%87%82AI%EF%BC%8C%E5%86%8D%E8%B0%88%E5%AE%89%E5%85%A8%E3%80%8D"><span class="toc-number">5.2.</span> <span class="toc-text">L1 · 基础 —「先懂AI，再谈安全」</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#L2-%C2%B7-%E5%AE%9E%E6%88%98-%E2%80%94%E3%80%8C%E5%8A%A8%E6%89%8B%E5%81%9A%E4%B8%80%E6%AC%A1AI%E5%AE%89%E5%85%A8%E5%AE%9E%E8%B7%B5%E3%80%8D"><span class="toc-number">5.3.</span> <span class="toc-text">L2 · 实战 —「动手做一次AI安全实践」</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#L3-%C2%B7-%E8%BF%9B%E9%98%B6-%E2%80%94%E3%80%8C%E5%9C%A8%E4%B8%80%E4%B8%AA%E6%96%B9%E5%90%91%E6%89%93%E6%B7%B1%E3%80%8D"><span class="toc-number">5.4.</span> <span class="toc-text">L3 · 进阶 —「在一个方向打深」</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#L4-%C2%B7-%E5%89%8D%E6%B2%BF-%E2%80%94%E3%80%8C%E6%8E%A8%E5%8A%A8%E9%A2%86%E5%9F%9F%E5%90%91%E5%89%8D%E3%80%8D"><span class="toc-number">5.5.</span> <span class="toc-text">L4 · 前沿 —「推动领域向前」</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9D%BF%E5%9D%97%E5%9B%9B-%C2%B7-%E6%8C%89%E5%9C%BA%E6%99%AF%E9%80%89%E5%B7%A5%E5%85%B7"><span class="toc-number">6.</span> <span class="toc-text">板块四 · 按场景选工具</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AFA-%C2%B7-AI%E5%85%B1%E5%BB%BA%E5%AE%89%E5%85%A8%EF%BC%88Vibe-Coding-Security%EF%BC%89"><span class="toc-number">6.1.</span> <span class="toc-text">场景A · AI共建安全（Vibe Coding Security）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AFB-%C2%B7-AI%E6%94%BB%E9%98%B2%E5%AF%B9%E6%8A%97%EF%BC%88Red-Teaming-Pentesting%EF%BC%89"><span class="toc-number">6.2.</span> <span class="toc-text">场景B · AI攻防对抗（Red Teaming &amp; Pentesting）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AFC-%C2%B7-AI%E5%AE%89%E5%85%A8%E8%BF%90%E8%90%A5%EF%BC%88AI-for-SOC%EF%BC%89"><span class="toc-number">6.3.</span> <span class="toc-text">场景C · AI安全运营（AI for SOC）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AFD-%C2%B7-%E6%99%BA%E8%83%BD%E4%BD%93%E5%AE%89%E5%85%A8%EF%BC%88Agent-Security%EF%BC%89"><span class="toc-number">6.4.</span> <span class="toc-text">场景D · 智能体安全（Agent Security）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AFE-%C2%B7-AI%E9%9D%B6%E5%9C%BA%E4%B8%8E%E7%AB%9E%E8%B5%9B%EF%BC%88AI-Ranges-Competitions%EF%BC%89"><span class="toc-number">6.5.</span> <span class="toc-text">场景E · AI靶场与竞赛（AI Ranges &amp; Competitions）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AFF-%C2%B7-AI%E6%B2%BB%E7%90%86%E4%B8%8E%E5%90%88%E8%A7%84%EF%BC%88AI-Governance%EF%BC%89"><span class="toc-number">6.6.</span> <span class="toc-text">场景F · AI治理与合规（AI Governance）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%BA%E6%99%AFG-%C2%B7-AI%E4%BE%9B%E5%BA%94%E9%93%BE%E5%AE%89%E5%85%A8%EF%BC%88AI-Supply-Chain-Security%EF%BC%89"><span class="toc-number">6.7.</span> <span class="toc-text">场景G · AI供应链安全（AI Supply Chain Security）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9D%BF%E5%9D%97%E4%BA%94-%C2%B7-%E6%A1%86%E6%9E%B6%E5%AD%97%E5%85%B8%E9%80%9F%E6%9F%A5"><span class="toc-number">7.</span> <span class="toc-text">板块五 · 框架字典速查</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5A-%C2%B7-%E5%A8%81%E8%83%81%E5%BB%BA%E6%A8%A1%E6%97%B6%E7%BF%BB%E8%BF%99%E4%BA%9B"><span class="toc-number">7.1.</span> <span class="toc-text">5A · 威胁建模时翻这些</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5B-%C2%B7-%E5%90%88%E8%A7%84%E6%B2%BB%E7%90%86%E6%97%B6%E7%BF%BB%E8%BF%99%E4%BA%9B"><span class="toc-number">7.2.</span> <span class="toc-text">5B · 合规治理时翻这些</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5C-%C2%B7-%E8%AF%84%E4%BC%B0%E6%A8%A1%E5%9E%8B%E5%AE%89%E5%85%A8%E6%97%B6%E7%BF%BB%E8%BF%99%E4%BA%9B"><span class="toc-number">7.3.</span> <span class="toc-text">5C · 评估模型安全时翻这些</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5D-%C2%B7-%E4%BA%86%E8%A7%A3%E5%89%8D%E6%B2%BF%E6%A8%A1%E5%9E%8B%E5%AE%89%E5%85%A8%E6%89%BF%E8%AF%BA%E6%97%B6%E7%BF%BB%E8%BF%99%E4%BA%9B"><span class="toc-number">7.4.</span> <span class="toc-text">5D · 了解前沿模型安全承诺时翻这些</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5E-%C2%B7-%E5%9B%BD%E9%99%85%E6%B2%BB%E7%90%86%E4%B8%8E%E4%BC%A6%E7%90%86%E5%8E%9F%E5%88%99%E6%97%B6%E7%BF%BB%E8%BF%99%E4%BA%9B"><span class="toc-number">7.5.</span> <span class="toc-text">5E · 国际治理与伦理原则时翻这些</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5F-%C2%B7-%E4%BE%9B%E5%BA%94%E9%93%BE%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%AE%89%E5%85%A8%E6%97%B6%E7%BF%BB%E8%BF%99%E4%BA%9B"><span class="toc-number">7.6.</span> <span class="toc-text">5F · 供应链与数据安全时翻这些</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5G-%C2%B7-%E4%BC%81%E4%B8%9A%E5%AE%89%E5%85%A8%E6%B2%BB%E7%90%86%E4%B8%8E%E7%AE%A1%E6%8E%A7%E6%97%B6%E7%BF%BB%E8%BF%99%E4%BA%9B"><span class="toc-number">7.7.</span> <span class="toc-text">5G · 企业安全治理与管控时翻这些</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9D%BF%E5%9D%97%E5%85%AD-%C2%B7-%E6%8C%81%E7%BB%AD%E8%BF%BD%E8%B8%AA%E7%AE%A1%E7%BA%BF"><span class="toc-number">8.</span> <span class="toc-text">板块六 · 持续追踪管线</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-%E6%9B%B4%E6%96%B0%E8%BF%BD%E8%B8%AA%E7%AE%A1%E7%BA%BF"><span class="toc-number">8.1.</span> <span class="toc-text">6 更新追踪管线</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%93%E8%AF%AD"><span class="toc-number">9.</span> <span class="toc-text">结语</span></a></li></ol>
+            </div>
+        <!-- sidebar -->
+        <div class="sidebar sidebar-hide">
+    <ul class="sidebar-tabs sidebar-tabs-active-0">
+        <li class="sidebar-tab-archives"><span class="iconfont-archer">&#xe67d;</span><span class="tab-name">Archive</span></li>
+        <li class="sidebar-tab-tags"><span class="iconfont-archer">&#xe61b;</span><span class="tab-name">Tag</span></li>
+        <li class="sidebar-tab-categories"><span class="iconfont-archer">&#xe666;</span><span class="tab-name">Cate</span></li>
+    </ul>
+    <div class="sidebar-content sidebar-content-show-archive">
+        <div class="sidebar-panel-archives">
+    <!-- 在 ejs 中将 archive 按照时间排序 -->
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    <div class="total-and-search">
+        <div class="total-archive">
+        Total : 133
+        </div>
+        <!-- search  -->
+    </div>
+    <div class="post-archive">
+            <div class="archive-year"> 2025 </div>
+            <ul class="year-list">
+        <li class="archive-post-item">
+            <span class="archive-post-date">10/26</span>
+            <a class="archive-post-title" href="/2025/10/26/AI%E5%AE%89%E5%85%A8%E7%9F%A5%E8%AF%86%E4%BD%93%E7%B3%BB/">AI安全知识体系</a>
+        </li>
+                </ul>
+            <div class="archive-year"> 2024 </div>
+            <ul class="year-list">
+        <li class="archive-post-item">
+            <span class="archive-post-date">02/18</span>
+            <a class="archive-post-title" href="/2024/02/18/%E5%AE%89%E5%85%A8%E8%AF%84%E4%BC%B0%E6%96%B9%E6%B3%95%E8%AE%BA/">安全评估方法论</a>
+        </li>
+                </ul>
+            <div class="archive-year"> 2023 </div>
+            <ul class="year-list">
+        <li class="archive-post-item">
+            <span class="archive-post-date">06/19</span>
+            <a class="archive-post-title" href="/2023/06/19/%E4%BA%91%E5%AE%89%E5%85%A8/">云安全</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">03/06</span>
+            <a class="archive-post-title" href="/2023/03/06/%E8%87%AA%E5%BE%8B/">人生的灯塔</a>
+        </li>
+                </ul>
+            <div class="archive-year"> 2022 </div>
+            <ul class="year-list">
+        <li class="archive-post-item">
+            <span class="archive-post-date">06/18</span>
+            <a class="archive-post-title" href="/2022/06/18/%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94%E7%AC%94%E8%AE%B0/">应急响应笔记</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">05/21</span>
+            <a class="archive-post-title" href="/2022/05/21/SRC%E6%8C%96%E6%B4%9E%E7%BB%8F%E9%AA%8C%E6%80%BB%E7%BB%93/">SRC挖洞经验总结</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">02/26</span>
+            <a class="archive-post-title" href="/2022/02/26/SCA/">SCA——软件成分分析</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">01/13</span>
+            <a class="archive-post-title" href="/2022/01/13/shiro-%E6%9D%83%E9%99%90%E7%BB%95%E8%BF%87%E7%B3%BB%E5%88%97%E6%B1%87%E6%80%BB/">shiro 权限绕过系列汇总</a>
+        </li>
+                </ul>
+            <div class="archive-year"> 2021 </div>
+            <ul class="year-list">
+        <li class="archive-post-item">
+            <span class="archive-post-date">12/12</span>
+            <a class="archive-post-title" href="/2021/12/12/Log4j2%E8%BF%9C%E7%A8%8B%E5%91%BD%E4%BB%A4%E6%89%A7%E8%A1%8C%E6%BC%8F%E6%B4%9E/">深入理解Log4j2远程命令执行漏洞</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">08/06</span>
+            <a class="archive-post-title" href="/2021/08/06/PHP%E5%BC%B1%E7%B1%BB%E5%9E%8B%E6%BC%8F%E6%B4%9E%E6%80%BB%E7%BB%93/">PHP弱类型漏洞总结</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">06/16</span>
+            <a class="archive-post-title" href="/2021/06/16/shiro721%E6%BC%8F%E6%B4%9E%E5%A4%8D%E7%8E%B0/">深入理解Shiro721（Apache Shiro RememberMe Padding Oracle 漏洞）</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">05/21</span>
+            <a class="archive-post-title" href="/2021/05/21/%E7%90%86%E8%A7%A3RASP%E6%8A%80%E6%9C%AF/">理解RASP技术</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">04/30</span>
+            <a class="archive-post-title" href="/2021/04/30/%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3JSONP%E6%BC%8F%E6%B4%9E/">深入理解JSONP漏洞</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">03/15</span>
+            <a class="archive-post-title" href="/2021/03/15/CSP%E4%B8%8E%E5%90%8C%E6%BA%90%E7%AD%96%E7%95%A5/">CSP、同源策略与跨域请求(JSONP/CORS)</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">02/24</span>
+            <a class="archive-post-title" href="/2021/02/24/%E7%94%B2%E6%96%B9%E5%AE%89%E5%85%A8%E5%BB%BA%E8%AE%BE/">甲方安全建设</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">02/02</span>
+            <a class="archive-post-title" href="/2021/02/02/%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3SQL%E7%9B%B2%E6%B3%A8%E4%B8%8ESQL%E9%A2%84%E7%BC%96%E8%AF%91/">深入理解SQL盲注与SQL预编译</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">01/12</span>
+            <a class="archive-post-title" href="/2021/01/12/%E5%9F%BA%E4%BA%8ECelery%E7%9A%84%E5%90%8E%E5%8F%B0%E4%BB%BB%E5%8A%A1/">基于Celery的后台任务</a>
+        </li>
+                </ul>
+            <div class="archive-year"> 2020 </div>
+            <ul class="year-list">
+        <li class="archive-post-item">
+            <span class="archive-post-date">12/18</span>
+            <a class="archive-post-title" href="/2020/12/18/2020%E5%B9%B4%E5%AE%89%E5%85%A8%E4%BA%8B%E4%BB%B6%E4%BB%A5%E5%8F%8A%E5%90%8E%E7%BB%AD%E6%95%B4%E6%94%B9%E7%9A%84%E5%8F%8D%E6%80%9D/">安全事件以及后续整改的反思</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">11/28</span>
+            <a class="archive-post-title" href="/2020/11/28/LeetCode%E7%9A%84%E4%B8%80%E4%BA%9B%E8%AE%B0%E5%BD%95/">LeetCode的一些记录</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">11/20</span>
+            <a class="archive-post-title" href="/2020/11/20/%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3CORS%E6%BC%8F%E6%B4%9E/">深入理解CORS漏洞</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">10/13</span>
+            <a class="archive-post-title" href="/2020/10/13/%E5%89%8D%E7%AB%AF%E6%A1%86%E6%9E%B6%E4%B9%8BBootstrap%E5%AD%A6%E4%B9%A0/">前端框架之Bootstrap学习</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">09/09</span>
+            <a class="archive-post-title" href="/2020/09/09/App%E5%AE%89%E5%85%A8%E6%B5%8B%E8%AF%95/">App安全评估思路总结</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">08/18</span>
+            <a class="archive-post-title" href="/2020/08/18/%E5%AE%89%E5%85%A8%E6%B5%8B%E8%AF%95%E4%B9%8B%E6%88%91%E8%A7%81/">安全测试之我见</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">07/28</span>
+            <a class="archive-post-title" href="/2020/07/28/CSRF%E6%BC%8F%E6%B4%9E%E6%80%BB%E7%BB%93/">CSRF漏洞总结</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">07/21</span>
+            <a class="archive-post-title" href="/2020/07/21/Fastjson%E6%BC%8F%E6%B4%9E%E6%94%BB%E5%87%BB%E6%80%9D%E8%B7%AF/">Fastjson漏洞总结</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">06/28</span>
+            <a class="archive-post-title" href="/2020/06/28/XSS%E6%BC%8F%E6%B4%9E%E6%80%BB%E7%BB%93/">XSS漏洞总结</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">06/21</span>
+            <a class="archive-post-title" href="/2020/06/21/Python-scripts/">Python-scripts</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">06/16</span>
+            <a class="archive-post-title" href="/2020/06/16/MQTT%E5%AE%89%E5%85%A8%E5%88%9D%E6%8E%A2/">MQTT安全初探</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">06/06</span>
+            <a class="archive-post-title" href="/2020/06/06/%E5%81%87%E7%BA%A2%E5%8C%85%E4%BA%8B%E4%BB%B6/">假红包事件——一次应急响应</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">05/12</span>
+            <a class="archive-post-title" href="/2020/05/12/%E9%80%BB%E8%BE%91%E6%BC%8F%E6%B4%9E%E4%B9%8B%E6%88%91%E8%A7%81/">逻辑漏洞之我见</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">04/21</span>
+            <a class="archive-post-title" href="/2020/04/21/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0%E6%BC%8F%E6%B4%9E%E6%80%BB%E7%BB%93/">文件上传漏洞总结</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">03/21</span>
+            <a class="archive-post-title" href="/2020/03/21/https%E5%AE%89%E5%85%A8%E6%9C%BA%E5%88%B6/">https安全机制</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">03/01</span>
+            <a class="archive-post-title" href="/2020/03/01/CVE-2020-1938-Tomcat-AJP%E6%96%87%E4%BB%B6%E5%8C%85%E5%90%AB%E6%BC%8F%E6%B4%9E%E5%88%86%E6%9E%90/">CVE-2020-1938:Tomcat AJP文件包含漏洞分析</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">02/18</span>
+            <a class="archive-post-title" href="/2020/02/18/%E4%B8%80%E6%AC%A1%E6%B8%97%E9%80%8F%E5%AE%9E%E6%88%98/">从后台getshell到内网漫游</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">02/08</span>
+            <a class="archive-post-title" href="/2020/02/08/java%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96%E6%BC%8F%E6%B4%9E/">从0开始学Java反序列化漏洞</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">02/01</span>
+            <a class="archive-post-title" href="/2020/02/01/Python%E5%A4%9A%E7%BA%BF%E7%A8%8B/">Python多线程</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">01/31</span>
+            <a class="archive-post-title" href="/2020/01/31/Python%E6%95%B0%E6%8D%AE%E5%A4%84%E7%90%86/">Python数据处理</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">01/21</span>
+            <a class="archive-post-title" href="/2020/01/21/%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94%E7%AC%94%E8%AE%B0%E4%B9%8BLinux%E7%AF%87/">应急响应笔记之Linux篇</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">01/03</span>
+            <a class="archive-post-title" href="/2020/01/03/Java%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1/">Java代码审计</a>
+        </li>
+                </ul>
+            <div class="archive-year"> 2019 </div>
+            <ul class="year-list">
+        <li class="archive-post-item">
+            <span class="archive-post-date">12/31</span>
+            <a class="archive-post-title" href="/2019/12/31/WEB%E5%BA%94%E7%94%A8%E6%BC%8F%E6%B4%9E%E5%8F%8A%E4%BF%AE%E5%A4%8D%E6%B1%87%E6%80%BB/">WEB应用漏洞及修复</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">12/15</span>
+            <a class="archive-post-title" href="/2019/12/15/Python3%E7%88%AC%E8%99%AB%E7%9F%A5%E8%AF%86%E6%A2%B3%E7%90%86/">Python3爬虫知识梳理</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">11/20</span>
+            <a class="archive-post-title" href="/2019/11/20/%E6%8F%90%E6%9D%83%E7%AC%94%E8%AE%B0/">提权笔记</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">11/18</span>
+            <a class="archive-post-title" href="/2019/11/18/Python-flask%E6%A1%86%E6%9E%B6%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95/">Python flask框架学习记录</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">11/11</span>
+            <a class="archive-post-title" href="/2019/11/11/Python%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83%E7%AE%A1%E7%90%86/">Python虚拟环境管理</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">11/06</span>
+            <a class="archive-post-title" href="/2019/11/06/Apache-Solr-Velocity%E6%A8%A1%E6%9D%BF%E6%B3%A8%E5%85%A5RCE%E6%BC%8F%E6%B4%9E%E5%A4%8D%E7%8E%B0/">Apache Solr Velocity模板注入RCE漏洞复现</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">10/24</span>
+            <a class="archive-post-title" href="/2019/10/24/%E7%94%B2%E6%96%B9%E5%AE%89%E5%85%A8/">甲方安全建设初探</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">10/08</span>
+            <a class="archive-post-title" href="/2019/10/08/%E9%9D%A2%E8%AF%95%E7%AE%97%E6%B3%95/">常见算法</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">09/29</span>
+            <a class="archive-post-title" href="/2019/09/29/zabbix%E6%BC%8F%E6%B4%9E%E6%80%BB%E7%BB%93/">Zabbix漏洞总结</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">09/26</span>
+            <a class="archive-post-title" href="/2019/09/26/ByteCTF/">ByteCTF2019</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">09/19</span>
+            <a class="archive-post-title" href="/2019/09/19/IAST%E5%AE%89%E5%85%A8%E6%B5%8B%E8%AF%95%E6%8A%80%E6%9C%AF/">应用安全测试技术</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">09/02</span>
+            <a class="archive-post-title" href="/2019/09/02/WebminRCE%E5%A4%8D%E7%8E%B0/">WebminRCE复现</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">08/17</span>
+            <a class="archive-post-title" href="/2019/08/17/SUCTF2019/">SUCTF2019</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">08/14</span>
+            <a class="archive-post-title" href="/2019/08/14/%E5%86%85%E7%BD%91%E6%B8%97%E9%80%8F%E4%B8%8E%E5%90%8E%E6%B8%97%E9%80%8F/">内网渗透到后渗透的基本思路</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">08/03</span>
+            <a class="archive-post-title" href="/2019/08/03/De1CTF/">De1CTF_WriteUp</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">07/25</span>
+            <a class="archive-post-title" href="/2019/07/25/Anaconda%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">Anaconda学习笔记</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">07/06</span>
+            <a class="archive-post-title" href="/2019/07/06/Django%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/">Django学习笔记</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">06/15</span>
+            <a class="archive-post-title" href="/2019/06/15/SDL%E5%AE%89%E5%85%A8%E5%BC%80%E5%8F%91%E6%B5%81%E7%A8%8B/">SDL安全开发生命周期</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">06/02</span>
+            <a class="archive-post-title" href="/2019/06/02/2019%E5%9B%BD%E8%B5%9B%E5%8D%8E%E4%B8%9C%E5%8C%97%E8%B5%9B%E5%8C%BA%E7%BA%BF%E4%B8%8B/">2019国赛华东北赛区线下</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">05/21</span>
+            <a class="archive-post-title" href="/2019/05/21/AWS%E6%90%AD%E5%BB%BASS/">AWS搭建SS</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">05/15</span>
+            <a class="archive-post-title" href="/2019/05/15/nps%E7%9A%84%E5%AD%A6%E4%B9%A0/">内网渗透--nps的学习</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">05/06</span>
+            <a class="archive-post-title" href="/2019/05/06/docker/">docker的学习</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">04/22</span>
+            <a class="archive-post-title" href="/2019/04/22/%E5%BC%82%E6%88%96/">深入理解异或操作</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">04/16</span>
+            <a class="archive-post-title" href="/2019/04/16/MySQL%E6%8F%90%E6%9D%83/">MySQL提权</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">04/15</span>
+            <a class="archive-post-title" href="/2019/04/15/DDCTF2019/">DDCTF2019</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">03/20</span>
+            <a class="archive-post-title" href="/2019/03/20/ACM%E7%BB%83%E4%B9%A0/">LintCode代码练习</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">03/18</span>
+            <a class="archive-post-title" href="/2019/03/18/msf%E5%B8%B8%E7%94%A8%E6%93%8D%E4%BD%9C/">MSF常用操作</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">03/07</span>
+            <a class="archive-post-title" href="/2019/03/07/%E5%8F%8D%E5%BC%B9shell/">Linux下反弹shell的方法</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">03/06</span>
+            <a class="archive-post-title" href="/2019/03/06/python%E7%88%AC%E8%99%AB%E6%95%B0%E6%8D%AE%E6%8F%90%E5%8F%96/">python爬虫数据提取</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">02/28</span>
+            <a class="archive-post-title" href="/2019/02/28/xss%E9%9D%B6%E5%9C%BA%E7%BB%83%E4%B9%A0/">xss靶场练习</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">02/27</span>
+            <a class="archive-post-title" href="/2019/02/27/Ddos%E5%88%86%E5%B8%83%E5%BC%8F%E6%8B%92%E7%BB%9D%E6%9C%8D%E5%8A%A1%E6%94%BB%E5%87%BB/">Ddos分布式拒绝服务攻击</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">02/18</span>
+            <a class="archive-post-title" href="/2019/02/18/python%E7%88%AC%E8%99%AB/">python爬虫</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">02/15</span>
+            <a class="archive-post-title" href="/2019/02/15/python%E7%88%AC%E8%99%AB%E5%AE%9E%E6%88%98/">python爬虫实战</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">02/02</span>
+            <a class="archive-post-title" href="/2019/02/02/%E5%AE%89%E5%85%A8%E4%BB%8E%E4%B8%9A%E4%BA%BA%E5%91%98%E7%9A%84%E8%81%8C%E4%B8%9A%E8%A7%84%E5%88%92/">安全从业人员的职业规划</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">01/28</span>
+            <a class="archive-post-title" href="/2019/01/28/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95%E4%B9%8B%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86/">渗透测试之信息收集</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">01/26</span>
+            <a class="archive-post-title" href="/2019/01/26/%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86/">反向代理</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">01/17</span>
+            <a class="archive-post-title" href="/2019/01/17/lvyecms%E5%90%8E%E5%8F%B0getshell/">某cms后台getshell</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">01/16</span>
+            <a class="archive-post-title" href="/2019/01/16/%E9%87%8D%E8%A3%85%E7%B3%BB%E7%BB%9F/">使用U盘重装系统</a>
+        </li>
+                </ul>
+            <div class="archive-year"> 2018 </div>
+            <ul class="year-list">
+        <li class="archive-post-item">
+            <span class="archive-post-date">12/31</span>
+            <a class="archive-post-title" href="/2018/12/31/Ubuntu16-04%E6%9C%AC%E5%9C%B0%E6%8F%90%E6%9D%83%E6%BC%8F%E6%B4%9E-CVE-2017-16995/">Ubuntu16.04本地提权漏洞(CVE-2017-16995)</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">12/25</span>
+            <a class="archive-post-title" href="/2018/12/25/%E5%AE%89%E6%81%92%E6%9D%AF12%E6%9C%88%E6%9C%88%E8%B5%9B/">安恒杯12月月赛</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">12/10</span>
+            <a class="archive-post-title" href="/2018/12/10/CVE-2017-12617%E8%BF%9C%E7%A8%8B%E4%BB%A3%E7%A0%81%E6%89%A7%E8%A1%8C%E6%BC%8F%E6%B4%9E/">CVE-2017-12617远程代码执行漏洞</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">12/06</span>
+            <a class="archive-post-title" href="/2018/12/06/CTF%E5%B8%B8%E7%94%A8%E8%84%9A%E6%9C%AC%E6%95%B4%E7%90%86/">CTF常用脚本整理</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">12/03</span>
+            <a class="archive-post-title" href="/2018/12/03/Git-learn/">Git learn</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">11/24</span>
+            <a class="archive-post-title" href="/2018/11/24/%E5%AE%89%E6%81%9211%E6%9C%88%E6%9C%88%E8%B5%9B/">安恒11月月赛Write-up</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">11/19</span>
+            <a class="archive-post-title" href="/2018/11/19/XXE%E6%BC%8F%E6%B4%9E%E5%AD%A6%E4%B9%A0/">XXE漏洞总结</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">11/16</span>
+            <a class="archive-post-title" href="/2018/11/16/SSRF/">SSRF漏洞总结</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">11/15</span>
+            <a class="archive-post-title" href="/2018/11/15/vulhub%E6%BC%8F%E6%B4%9E%E5%A4%8D%E7%8E%B0/">vulhub漏洞复现</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">11/15</span>
+            <a class="archive-post-title" href="/2018/11/15/MISC%E6%80%BB%E7%BB%93/">MISC总结</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">11/14</span>
+            <a class="archive-post-title" href="/2018/11/14/CRC32%E7%A2%B0%E6%92%9E/">CRC32碰撞</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">11/10</span>
+            <a class="archive-post-title" href="/2018/11/10/N1CTF2018%E9%A2%98%E7%9B%AE%E5%A4%8D%E7%8E%B0/">N1CTF2018题目复现</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">11/08</span>
+            <a class="archive-post-title" href="/2018/11/08/%E4%B8%8D%E5%8C%85%E5%90%AB%E6%95%B0%E5%AD%97%E5%92%8C%E5%AD%97%E6%AF%8D%E7%9A%84webshell/">不包含数字和字母的webshell</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">11/08</span>
+            <a class="archive-post-title" href="/2018/11/08/python%E6%B2%99%E7%9B%92%E9%80%83%E9%80%B8/">python沙箱逃逸</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">11/03</span>
+            <a class="archive-post-title" href="/2018/11/03/%E5%85%AC%E9%92%A5%E4%B8%8E%E7%A7%81%E9%92%A5%E5%8A%A0%E5%AF%86/">理解公钥与私钥</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">10/29</span>
+            <a class="archive-post-title" href="/2018/10/29/WEB%E5%AE%89%E5%85%A8%E6%94%BB%E9%98%B2%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95%E5%AE%9E%E6%88%98%E6%8C%87%E5%8D%97%E8%84%91%E5%9B%BE/">WEB安全攻防渗透测试实战指南脑图</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">10/17</span>
+            <a class="archive-post-title" href="/2018/10/17/%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95%E6%B5%81%E7%A8%8B/">渗透测试流程总结</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">10/14</span>
+            <a class="archive-post-title" href="/2018/10/14/windows-%E5%BA%94%E6%80%A5%E6%B5%81%E7%A8%8B%E5%8F%8A%E5%AE%9E%E6%88%98%E6%BC%94%E7%BB%83/">windows 应急流程及实战演练</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">10/01</span>
+            <a class="archive-post-title" href="/2018/10/01/%E9%9D%A2%E8%AF%95/">Web安全知识整理</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">09/29</span>
+            <a class="archive-post-title" href="/2018/09/29/msf/">Metasploit 渗透练习</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">09/28</span>
+            <a class="archive-post-title" href="/2018/09/28/Dmsj/">代码审计练习</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">09/16</span>
+            <a class="archive-post-title" href="/2018/09/16/yilinbo/">易霖博杯 赛后总结</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">09/09</span>
+            <a class="archive-post-title" href="/2018/09/09/jiaoben/">一些脚本整理</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">09/09</span>
+            <a class="archive-post-title" href="/2018/09/09/burpsuite/">渗透测试神器BurpSuite pro v2.0beta 使用教程</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">08/31</span>
+            <a class="archive-post-title" href="/2018/08/31/wangdingbei/">网鼎杯题目整理</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">08/27</span>
+            <a class="archive-post-title" href="/2018/08/27/luyoubiao/">配置路由表</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">08/08</span>
+            <a class="archive-post-title" href="/2018/08/08/SJU-game/">SJU集训结业&淘汰赛 Write Up</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">08/06</span>
+            <a class="archive-post-title" href="/2018/08/06/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8%E5%AD%A6%E4%B9%A0/">网络安全学习</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">08/05</span>
+            <a class="archive-post-title" href="/2018/08/05/RCTF-2018/">RCTF-2018 cpushop</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">07/31</span>
+            <a class="archive-post-title" href="/2018/07/31/Gopher/">从一道CTF题看gopher协议的攻击面</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">07/30</span>
+            <a class="archive-post-title" href="/2018/07/30/dedecms/">dedecms后台getshell漏洞还原分析</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">07/30</span>
+            <a class="archive-post-title" href="/2018/07/30/Padding-Oracle-Attack/">Padding Oracle Attack</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">07/27</span>
+            <a class="archive-post-title" href="/2018/07/27/ubuntumysql/">Ubuntu 18.04 mysql的使用</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">07/26</span>
+            <a class="archive-post-title" href="/2018/07/26/daimashenji/">PHP代码审计练习</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">07/26</span>
+            <a class="archive-post-title" href="/2018/07/26/hydra/">Hydra 爆破神器的使用</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">07/25</span>
+            <a class="archive-post-title" href="/2018/07/25/dianfengjike/">巅峰极客第一场web复现</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">07/25</span>
+            <a class="archive-post-title" href="/2018/07/25/onethinkcms/">巅峰极客 OneThink/Thinkphp 的缓存getshell漏洞</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">07/12</span>
+            <a class="archive-post-title" href="/2018/07/12/%E6%B8%97%E9%80%8F%E5%9F%BA%E7%A1%80/">渗透基础</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">07/11</span>
+            <a class="archive-post-title" href="/2018/07/11/gameofctf/">Game-of-Thrones-CTF-1.0靶机实战演练</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">07/05</span>
+            <a class="archive-post-title" href="/2018/07/05/sqlmap/">Sqlmap 使用总结</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">07/04</span>
+            <a class="archive-post-title" href="/2018/07/04/java%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE/">java环境配置及版本共存问题</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">07/04</span>
+            <a class="archive-post-title" href="/2018/07/04/sql%E6%B3%A8%E5%85%A5%E6%80%BB%E7%BB%93/">SQL注入总结</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">07/04</span>
+            <a class="archive-post-title" href="/2018/07/04/mozhe/">墨者学院平台修炼</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">07/02</span>
+            <a class="archive-post-title" href="/2018/07/02/iis%E6%96%87%E4%BB%B6%E8%A7%A3%E6%9E%90%E6%BC%8F%E6%B4%9E/">iis文件解析漏洞</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">06/14</span>
+            <a class="archive-post-title" href="/2018/06/14/mimikatz/">mimikatz内网渗透</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">06/06</span>
+            <a class="archive-post-title" href="/2018/06/06/wireshark/">Wireshark-流量分析</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">06/03</span>
+            <a class="archive-post-title" href="/2018/06/03/php%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/">PHP反序列化漏洞</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">06/01</span>
+            <a class="archive-post-title" href="/2018/06/01/git/">git learn</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">05/30</span>
+            <a class="archive-post-title" href="/2018/05/30/markdown%E8%AF%AD%E6%B3%95%E6%80%BB%E7%BB%93/">Markdown语法总结</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">05/29</span>
+            <a class="archive-post-title" href="/2018/05/29/yuanmaxielou/">Web源码泄露总结</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">05/28</span>
+            <a class="archive-post-title" href="/2018/05/28/python/">学习python中遇到的问题及总结</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">05/18</span>
+            <a class="archive-post-title" href="/2018/05/18/rsa/">Crypto_RSA算法总结</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">05/16</span>
+            <a class="archive-post-title" href="/2018/05/16/problem/">日常学习中问题</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">05/09</span>
+            <a class="archive-post-title" href="/2018/05/09/Pythonlearn/">Pythonlearn</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">03/24</span>
+            <a class="archive-post-title" href="/2018/03/24/2018-QWB/">2018 QWB 题目整理</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">02/14</span>
+            <a class="archive-post-title" href="/2018/02/14/blog/">搭博客的经历</a>
+        </li>
+            </ul>
+    </div>
+</div>
+
+        <div class="sidebar-panel-tags">
+    <div class="sidebar-tags-name">
+            <span class="sidebar-tag-name" data-tags="CTF">
+                <span class="iconfont-archer">&#xe606;</span>
+                CTF
+            </span>
+            <span class="sidebar-tag-name" data-tags="企业安全">
+                <span class="iconfont-archer">&#xe606;</span>
+                企业安全
+            </span>
+            <span class="sidebar-tag-name" data-tags="learn">
+                <span class="iconfont-archer">&#xe606;</span>
+                learn
+            </span>
+            <span class="sidebar-tag-name" data-tags="python">
+                <span class="iconfont-archer">&#xe606;</span>
+                python
+            </span>
+            <span class="sidebar-tag-name" data-tags="漏洞">
+                <span class="iconfont-archer">&#xe606;</span>
+                漏洞
+            </span>
+            <span class="sidebar-tag-name" data-tags="安全评估">
+                <span class="iconfont-archer">&#xe606;</span>
+                安全评估
+            </span>
+            <span class="sidebar-tag-name" data-tags="前端安全">
+                <span class="iconfont-archer">&#xe606;</span>
+                前端安全
+            </span>
+            <span class="sidebar-tag-name" data-tags="安全开发">
+                <span class="iconfont-archer">&#xe606;</span>
+                安全开发
+            </span>
+            <span class="sidebar-tag-name" data-tags="代码审计">
+                <span class="iconfont-archer">&#xe606;</span>
+                代码审计
+            </span>
+            <span class="sidebar-tag-name" data-tags="SCA">
+                <span class="iconfont-archer">&#xe606;</span>
+                SCA
+            </span>
+            <span class="sidebar-tag-name" data-tags="SRC">
+                <span class="iconfont-archer">&#xe606;</span>
+                SRC
+            </span>
+            <span class="sidebar-tag-name" data-tags="problem">
+                <span class="iconfont-archer">&#xe606;</span>
+                problem
+            </span>
+            <span class="sidebar-tag-name" data-tags="渗透测试">
+                <span class="iconfont-archer">&#xe606;</span>
+                渗透测试
+            </span>
+            <span class="sidebar-tag-name" data-tags="Crypto">
+                <span class="iconfont-archer">&#xe606;</span>
+                Crypto
+            </span>
+            <span class="sidebar-tag-name" data-tags="应急响应">
+                <span class="iconfont-archer">&#xe606;</span>
+                应急响应
+            </span>
+            <span class="sidebar-tag-name" data-tags="云安全">
+                <span class="iconfont-archer">&#xe606;</span>
+                云安全
+            </span>
+            <span class="sidebar-tag-name" data-tags="AI安全">
+                <span class="iconfont-archer">&#xe606;</span>
+                AI安全
+            </span>
+    </div>
+    <div class="iconfont-archer sidebar-tags-empty">&#xe678;</div>
+    <div class="tag-load-fail" style="display: none; color: #ccc; font-size: 0.6rem;">
+        缺失模块，请参考主题文档进行安装配置：https://github.com/fi3ework/hexo-theme-archer#%E5%AE%89%E8%A3%85%E4%B8%BB%E9%A2%98
+    </div> 
+    <div class="sidebar-tags-list"></div>
+</div>
+
+        <div class="sidebar-panel-categories">
+    <div class="sidebar-categories-name">
+        <span class="sidebar-category-name" data-categories="blog">
+            <span class="iconfont-archer">&#xe60a;</span>
+            blog
+        </span>
+        <span class="sidebar-category-name" data-categories="漏洞">
+            <span class="iconfont-archer">&#xe60a;</span>
+            漏洞
+        </span>
+        <span class="sidebar-category-name" data-categories="learn">
+            <span class="iconfont-archer">&#xe60a;</span>
+            learn
+        </span>
+    </div>
+    <div class="iconfont-archer sidebar-categories-empty">&#xe678;</div>
+    <div class="sidebar-categories-list"></div>
+</div>
+
+    </div>
+</div>
+
+        <!-- site-meta -->
+        <script>
+    var siteMetaRoot = "/"
+    if (siteMetaRoot === "undefined") {
+        siteMetaRoot = '/'
+    }
+    var siteMeta = {
+        url: "https://yinwc.github.io",
+        root: siteMetaRoot,
+        author: "V1ZkRA"
+    }
+</script>
+
+        <!-- import experimental options here -->
+        <!-- Custom Font -->
+
+        <!-- main func -->
+        <script src="/scripts/main.js"></script>
+        <!-- fancybox -->
+        <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js" onload="window.Fancybox.bind('[data-fancybox]')" defer></script>
+        <!-- algolia -->
+        <!-- busuanzi -->
+            <script src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" async></script>
+        <!-- async load share.js -->
+            <script src="/scripts/share.js" async></script>
+        <!-- mermaid -->
+    </body>
+</html>
